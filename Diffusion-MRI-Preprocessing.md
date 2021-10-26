@@ -1,5 +1,3 @@
-# DWI Preprocessing
-
 Preprocessing of MR diffusion imaging data leverages QSIprep - a preconfigured pipelining uniting most recent developments diffusion processing.
 
 ## Pipeline description
