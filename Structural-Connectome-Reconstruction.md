@@ -1,4 +1,4 @@
-Reconstruction of structural connectomes is based on QSIprep's QSIrecon workflows which operate on a DWI preprocessed by previous QSIprep routines.
+Reconstruction of structural connectomes is based on [QSIprep](https://qsiprep.readthedocs.io/en/latest/index.html)'s [QSIrecon](https://qsiprep.readthedocs.io/en/latest/reconstruction.html) workflows which operate on a DWI preprocessed by previous QSIprep routines.
 
 
 
@@ -41,7 +41,7 @@ singularity run --cleanenv --userns -B $PROJ_DIR -B $TMP_DIR/:/tmp \
 ## Address dataset idiosyncrasies
 Based on the diffusion imaging acquisition scheme two reconstruction workflows are used / recommended. 
 ### Single-shell data
-In case of single-shell DWI data `mrtrix_singleshell_ss3t` which derives fibre orientation distributions via single-shell three tissue constrained spherical deconvolution (SS3T-CSD) leveraging MRtrix3Tissue (https://3Tissue.github.io). (`--recon-spec mrtrix_multishell_msmt`)
+In case of single-shell DWI data `mrtrix_singleshell_ss3t` which derives fibre orientation distributions via single-shell three tissue constrained spherical deconvolution (SS3T-CSD) leveraging [MRTrix3Tissue](https://3Tissue.github.io). (`--recon-spec mrtrix_multishell_msmt`)
 ### Multi-shell data
 In case of multi-shell data multi-shell multi-tissue constrained spherical deconvolution is applied. (`--recon-spec mrtrix_multishell_msmt`)
 
