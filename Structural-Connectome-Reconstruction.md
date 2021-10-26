@@ -48,60 +48,20 @@ In case of multi-shell data multi-shell multi-tissue constrained spherical decon
 ## Outputs
 
 ```
-*space-T1w_desc-preproc_space-T1w_desc-aal116_atlas.mif.gz
-*space-T1w_desc-preproc_space-T1w_desc-aal116_atlas.nii.gz
-*space-T1w_desc-preproc_space-T1w_desc-aal116_mrtrixLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-aal116_origLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-aicha384_atlas.mif.gz
-*space-T1w_desc-preproc_space-T1w_desc-aicha384_atlas.nii.gz
-*space-T1w_desc-preproc_space-T1w_desc-aicha384_mrtrixLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-aicha384_origLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-brainnetome246_atlas.mif.gz
-*space-T1w_desc-preproc_space-T1w_desc-brainnetome246_atlas.nii.gz
-*space-T1w_desc-preproc_space-T1w_desc-brainnetome246_mrtrixLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-brainnetome246_origLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-csfFODmtnormed_ss3tcsd.mif.gz
-*space-T1w_desc-preproc_space-T1w_desc-csfFOD_ss3tcsd.txt
-*space-T1w_desc-preproc_space-T1w_desc-gmFODmtnormed_ss3tcsd.mif.gz
-*space-T1w_desc-preproc_space-T1w_desc-gmFOD_ss3tcsd.txt
-*space-T1w_desc-preproc_space-T1w_desc-gordon333_atlas.mif.gz
-*space-T1w_desc-preproc_space-T1w_desc-gordon333_atlas.nii.gz
-*space-T1w_desc-preproc_space-T1w_desc-gordon333_mrtrixLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-gordon333_origLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-mtinliermask_ss3tcsd.nii.gz
-*space-T1w_desc-preproc_space-T1w_desc-mtnorm_ss3tcsd.nii.gz
-*space-T1w_desc-preproc_space-T1w_desc-power264_atlas.mif.gz
-*space-T1w_desc-preproc_space-T1w_desc-power264_atlas.nii.gz
-*space-T1w_desc-preproc_space-T1w_desc-power264_mrtrixLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-power264_origLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-schaefer100x17_atlas.mif.gz
-*space-T1w_desc-preproc_space-T1w_desc-schaefer100x17_atlas.nii.gz
-*space-T1w_desc-preproc_space-T1w_desc-schaefer100x17_mrtrixLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-schaefer100x17_origLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-schaefer100x7_atlas.mif.gz
-*space-T1w_desc-preproc_space-T1w_desc-schaefer100x7_atlas.nii.gz
-*space-T1w_desc-preproc_space-T1w_desc-schaefer100x7_mrtrixLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-schaefer100x7_origLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-schaefer200x17_atlas.mif.gz
-*space-T1w_desc-preproc_space-T1w_desc-schaefer200x17_atlas.nii.gz
-*space-T1w_desc-preproc_space-T1w_desc-schaefer200x17_mrtrixLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-schaefer200x17_origLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-schaefer200x7_atlas.mif.gz
-*space-T1w_desc-preproc_space-T1w_desc-schaefer200x7_atlas.nii.gz
-*space-T1w_desc-preproc_space-T1w_desc-schaefer200x7_mrtrixLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-schaefer200x7_origLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-schaefer400x17_atlas.mif.gz
-*space-T1w_desc-preproc_space-T1w_desc-schaefer400x17_atlas.nii.gz
-*space-T1w_desc-preproc_space-T1w_desc-schaefer400x17_mrtrixLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-schaefer400x17_origLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-schaefer400x7_atlas.mif.gz
-*space-T1w_desc-preproc_space-T1w_desc-schaefer400x7_atlas.nii.gz
-*space-T1w_desc-preproc_space-T1w_desc-schaefer400x7_mrtrixLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-schaefer400x7_origLUT.txt
-*space-T1w_desc-preproc_space-T1w_desc-siftweights_ifod2.csv
-*space-T1w_desc-preproc_space-T1w_desc-wmFODmtnormed_ss3tcsd.mif.gz
-*space-T1w_desc-preproc_space-T1w_desc-wmFOD_ss3tcsd.txt
-*space-T1w_desc-preproc_space-T1w_dhollanderconnectome.mat
+*_atlas.mif.gz each atlas volume saved as .mif.gz 
+*_atlas.nii.gz each atlas volume saved as .nii.gz
+*_mrtrixLUT.txt each atlas mrtrix look up table
+*_origLUT.txt each atlas original look up table
+*csfFODmtnormed_ss3tcsd.mif.gz normalized csfFODs
+*csfFOD_ss3tcsd.txt csfFODs
+*gmFODmtnormed_ss3tcsd.mif.gz normalized gmFODs
+*gmFOD_ss3tcsd.txt gmFODs
+*mtinliermask_ss3tcsd.nii.gz
+*mtnorm_ss3tcsd.nii.gz
+*siftweights_ifod2.csv SIFT2 weights
+*wmFODmtnormed_ss3tcsd.mif.gz normalized wmFODs
+*wmFOD_ss3tcsd.txt wmFODs
+*dhollanderconnectome.mat mat-file with connectomes of all atlases
 ```
 
 
