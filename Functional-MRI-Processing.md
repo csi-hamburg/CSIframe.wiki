@@ -53,7 +53,7 @@ If Fieldmap has been acquired fieldmap-based SDC plus SyN-SDC is performed.
 In case of a fieldmap-less acquisition only SyN SDC is used by providing the flags `--use-syn-sdc` and `--force-syn`
 
 ## Outputs
-Taken from [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/preprocessing.html#preprocessed-data-qsiprep-derivatives).
+Taken from [fmriprep documentation](https://fmriprep.org/en/stable/outputs.html).
 
 ### anat
     *T1w_brainmask.nii.gz - Brain mask derived using ANTs’ antsBrainExtraction.sh.
