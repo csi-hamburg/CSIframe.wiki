@@ -24,3 +24,59 @@ We recommend to fit the pipeline to the individual dataset in terms of susceptib
 If DWI was acquired "blip-up/blip-down" (= ap/pa) Phase Encoding POLARity techniques (PEPOLAR, TOPUP) is the SDC method of choice. QSIprep recognizes existence of "blip-up/blip-down" acquired B0 zeroes and defaults to PEPOLAR without specificying it during the command call. 
 ### Non-AP/PA acquired data
 In case B0s were acquired homogenously SyN SDC is used by providing the flags `--use-syn-sdc` and `--force-syn`
+
+## Outputs
+Taken from [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/preprocessing.html#preprocessed-data-qsiprep-derivatives)
+
+### anat
+
+    *T1w_brainmask.nii.gz - Brain mask derived using ANTs’ antsBrainExtraction.sh.
+
+    *T1w_class-CSF_probtissue.nii.gz
+
+    *T1w_class-GM_probtissue.nii.gz
+
+    *T1w_class-WM_probtissue.nii.gz tissue-probability maps.
+
+    *T1w_dtissue.nii.gz Tissue class map derived using FAST.
+
+    *T1w_preproc.nii.gz Bias field corrected T1w file, using ANTS’ N4BiasFieldCorrection
+
+    *T1w_space-MNI152NLin2009cAsym_brainmask.nii.gz Same as _brainmask above, but in MNI space.
+
+    *T1w_space-MNI152NLin2009cAsym_class-CSF_probtissue.nii.gz
+
+    *T1w_space-MNI152NLin2009cAsym_class-GM_probtissue.nii.gz
+
+    *T1w_space-MNI152NLin2009cAsym_class-WM_probtissue.nii.gz Probability tissue maps, transformed into MNI space
+
+    *T1w_space-MNI152NLin2009cAsym_dtissue.nii.gz Same as _dtissue above, but in MNI space
+
+    *T1w_space-MNI152NLin2009cAsym_preproc.nii.gz Same as _preproc above, but in MNI space
+
+    *T1w_space-MNI152NLin2009cAsym_target-T1w_warp.h5 Composite (warp and affine) transform to map from MNI to T1 space
+
+    *T1w_target-MNI152NLin2009cAsym_warp.h5 Composite (warp and affine) transform to transform T1w into MNI space
+
+### dwi
+
+
+
+    *_confounds.tsv A tab-separated value file with one column per calculated confound and one row per timepoint/volume
+
+Volumetric output spaces include T1w (default) and MNI152NLin2009cAsym.
+
+    *dwiref.nii.gz The b0 template
+
+    *desc-brain_mask.nii.gz The generous brain mask that should be reduced probably
+
+    *desc-preproc_dwi.nii.gz Resampled DWI series including all b0 images.
+
+    *desc-preproc_dwi.bval, *desc-preproc_dwi.bvec FSL-style bvals and bvecs files. These will be incorrectly interpreted by MRTrix, but will work with DSI Studio and Dipy. Use the .b file for MRTrix.
+
+    desc-preproc_dwi.b The gradient table to import data into MRTrix. This and the _dwi.nii.gz can be converted directly to a .mif file using the mrconvert -grad _dwi.b command.
+
+    *bvecs.nii.gz Each voxel contains a gradient table that has been adjusted for local rotations introduced by spatial warping.
+
+    *cnr.nii.gz Each voxel contains a contrast-to-noise model defined as the variance of the signal model divided by the variance of the error of the signal model.
+
