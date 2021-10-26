@@ -81,6 +81,7 @@ Taken from [fmriprep documentation](https://fmriprep.org/en/stable/outputs.html)
     *_boldref.nii.gz 
     *_desc-brain_mask.nii.gz
     *_desc-preproc_bold.nii.gz 
+    *_desc-smoothAROMAnonaggr_bold.nii.gz
 
     FreeSurfer segmentations in T1w space
     *_space-T1w_desc-aparcaseg_dseg.nii.gz 
