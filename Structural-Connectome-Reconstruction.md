@@ -1,5 +1,3 @@
-# Structural Connectome Reconstruction
-
 Reconstruction of structural connectomes is based on QSIprep's QSIrecon workflows which operate on a DWI preprocessed by previous QSIprep routines.
 
 
