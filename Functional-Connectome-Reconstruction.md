@@ -1,7 +1,7 @@
 Reconstruction of functional connectomes from rsfMRI data is achieved by utilising the `fc` module of [xcpEngine](https://xcpengine.readthedocs.io/).
 
 ## Pipeline description
-The functional stream of xcpEngine operates on fMRIprep outputs (BOLD image processed with AROMA `*-smoothAROMAnonaggr_bold.nii.gz`) to perform further denoising before functional connectome reconstruction. We decided for `36p+spkreg` as the denoising strategy as it provides together with AROMA [superior performance in noise correction](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5483393/).
+The functional stream of xcpEngine operates on fMRIprep outputs (we supply the BOLD image processed with AROMA `*-smoothAROMAnonaggr_bold.nii.gz`) to perform further denoising before functional connectome reconstruction. We decided for `36p+spkreg` as the denoising strategy as it provides together with AROMA [superior performance in noise correction](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5483393/).
 
 ### Functional connectome reconstruction
 * 36 parameter confound regression
