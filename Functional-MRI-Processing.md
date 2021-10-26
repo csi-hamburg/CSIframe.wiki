@@ -1,4 +1,4 @@
-Preprocessing of resting state fMRI data leverages [fMRIprep](https://fmriprep.org/en/stable/index.html) - a preconfigured pipeline uniting most recent developments in functional MRI processing.
+Preprocessing of resting state fMRI data leverages [fMRIprep](https://fmriprep.org/en/stable/index.html) which unites best practices of functional MRI processing in a preconfigured pipeline.
 
 ## Pipeline description
 ### Anatomical preprocessing
