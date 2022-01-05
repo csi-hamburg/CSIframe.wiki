@@ -1,1 +1,9 @@
-# WMH Segmentation Pipeline
+# Pipeline description
+
+
+
+# Applied commands
+
+
+
+# Output
