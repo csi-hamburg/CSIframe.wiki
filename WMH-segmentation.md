@@ -86,7 +86,6 @@ antsApplyTransforms -d 3 -i $FLAIR_BRAIN -r $MNI_TEMPLATE -o $FLAIR_BRAIN_IN_MNI
 ```
 mri_convert $T1_IN_FLAIR $T1_IN_FLAIR_nii
 mri_convert $FLAIR $FLAIR_nii
-mri_convert $FLAIR_BIASCORR $FLAIR_BIASCORR_nii
 ```
 
 ### Creation of white matter mask - a big, ugly monster
@@ -147,7 +146,11 @@ fslmaths $DISTANCEMAP -thr 10 -bin $WMMASK_deep
 
 ## Output
 This first script is already quite big. What output do we get from it?
-
+- processed T1 images: brain-extracted T1, T1 registered to FLAIR (nii.gz + nii)
+- processed FLAIR images: bias-corrected FLAIR, brain-extracted FLAIR, bias-corrected + brain-extracted FLAIR. All these images are registered to three spaces: FLAIR, T1 + MNI. Moreover, the "original" FLAIR (unregistered, not bias-corrected, not brain-extracted) is converted to nii 
+- warp fields: warp field from T1 to FLAIR, warp field from FLAIR to T1 (dont be confused, it is not called FLAIR to T1 but T1_to_FLAIR_Inverse)
+- distancemap (in FLAIR space)
+- masks: brain mask in FLAIR, white matter mask in T1, ventricle mask in T1 + FLAIR, filtering mask in T1 + FLAIR, periventricular white matter mask + deep white matter mask in FLAIR
 
 # Segmentation - wmh_02_segment
 # Combination - wmh_03_combine
