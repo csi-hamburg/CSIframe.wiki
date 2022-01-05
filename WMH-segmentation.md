@@ -27,6 +27,12 @@ The pipeline for the WMH segmentation contains several steps. It is important to
 
 # Applied commands
 ## Preprocessing - wmh_01_prep
+Anatomy of this script:
+1) The first part contains the main preprocessing steps
+2) Part 2 creates an ultimate white matter mask, with which we can later filter all lesions. This part is a big, ugly monster, but necessary. 
+3) In the last part, we create distance maps with which we can later differentiate between periventricular and deep WMH.
+
+### Main preprocessing steps
 - T1 brain extraction
 ```
 fslmaths $T1 -mul $T1_MASK $T1_BRAIN
@@ -82,4 +88,8 @@ mri_convert $T1_IN_FLAIR $T1_IN_FLAIR_nii
 mri_convert $FLAIR $FLAIR_nii
 mri_convert $FLAIR_BIASCORR $FLAIR_BIASCORR_nii
 ```
+
+### Creation of white matter mask - a big, ugly monster
+
+### Creation of distance maps
 # Output
