@@ -25,8 +25,8 @@ The pipeline for the WMH segmentation contains several steps. It is important to
 - freesurfer output (for this, run [Functional-MRI-processing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing))
 - if you want to use the bianca algorithm for the segmentation, you need additional input (see below)
 
-# Applied commands
-## Preprocessing - wmh_01_prep
+# Preprocessing - wmh_01_prep
+## Applied commands
 Anatomy of this script:
 1) The first part contains the main preprocessing steps
 2) Part 2 creates an ultimate white matter mask, with which we can later filter all lesions. This part is a big, ugly monster, but necessary. 
@@ -90,6 +90,66 @@ mri_convert $FLAIR_BIASCORR $FLAIR_BIASCORR_nii
 ```
 
 ### Creation of white matter mask - a big, ugly monster
+The single steps of these commands are:
+- registration from fsaverage space to single-subject space with mri_label2vol and conversion from .mgz file type to nifti
+- creation of white matter mask
+- extraction of WMH segmented by freesurfer
+- creation of ventricle mask
+- combining the white matter mask, the WMH mask and the ventricle mask into one file
+- creation of ribbon mask (the cortex). After creation, we dilate the ribbon twice. We experienced that this mask has the optimal size, it will cut out all cortical voxels that were accidentially segmented as WMH without cutting out WMH.
+- creation and dilation of a corpus callosum mask. We need this because some algorithms tend to segment alongside the corpus callosum 
+- now, this all goes together by subtracting the regions we do not want to be segmented (ribbon mask and corpus callosum mask) from the T1 mask. Then, we multiply this with the region we are actually interested in (the white matter, the ventricles and the WMH)
+- last step is the registration of this final mask into the FLAIR-space et voilà, we have a filter mask! 
+
+
+We will not save all the output that is created, because 90% of the files are just temporary files that we do not need again. The only files that we save are the white matter masks, the ventricle masks and the finalized mask for the filtering. The rest will not be saved. If you need additional output, change the path of the output file from /tmp/.. to $OUT_DIR/...
+```
+mri_label2vol --seg $ASEG_freesurfer --temp $TEMPLATE_native --o $ASEG_native --regheader $ASEG_freesurfer
+mri_convert $ASEG_native $ASEG_nii
+fslmaths $ASEG_nii -thr 41 -uthr 41 -bin $WM_right
+fslmaths $ASEG_nii -thr 2 -uthr 2 -bin $WM_left
+fslmaths $WM_right -add $WM_left -bin $WMMASK_T1
+fslmaths $ASEG_nii -thr 77 -uthr 77 -bin $FREESURFER_WMH
+fslmaths $ASEG_nii -thr 43 -uthr 43 -bin $VENTRICLE_right
+fslmaths $ASEG_nii -thr 4 -uthr 4 -bin $VENTRICLE_left
+fslmaths $VENTRICLE_right -add $VENTRICLE_left -bin $VENTRICLEMASK_T1
+fslmaths $VENTRICLEMASK_T1 -add $WMMASK_T1 -add $FREESURFER_WMH -bin $VENTRICLEWMWMHMASK
+fslmaths $ASEG_nii -thr 42 -uthr 42 -bin $RIBBON_right
+fslmaths $ASEG_nii -thr 3 -uthr 3 -bin $RIBBON_left
+fslmaths $RIBBON_right -add $RIBBON_left -bin $RIBBONMASK
+fslmaths $RIBBONMASK -bin -dilM $RIBBONMASK
+fslmaths $RIBBONMASK -bin -dilM $RIBBONMASK
+fslmaths $ASEG_nii -thr 251 -bin $CCMASK
+fslmaths $CCMASK -bin -dilM $CCMASK
+fslmaths $T1_MASK -sub $RIBBONMASK -sub $CCMASK $BRAINWITHOUTRIBBON_MASK
+fslmaths $BRAINWITHOUTRIBBON_MASK -mul $VENTRICLEWMWMHMASK $BRAINWITHOUTRIBBON_MASK
+antsApplyTransforms -i $BRAINWITHOUTRIBBON_MASK -r $FLAIR -t $T1_TO_FLAIR_WARP -o $BRAINWITHOUTRIBBON_MASK_FLAIR
+fslmaths $BRAINWITHOUTRIBBON_MASK_FLAIR -bin $BRAINWITHOUTRIBBON_MASK_FLAIR
+```
+
 
 ### Creation of distance maps
-# Output
+- register the ventriclemask to FLAIR
+```
+antsApplyTransforms -i $VENTRICLEMASK_T1 -r $FLAIR -t $T1_TO_FLAIR_WARP -o $VENTRICLEMASK_FLAIR
+fslmaths $VENTRICLEMASK_FLAIR -bin $VENTRICLEMASK_FLAIR
+```
+- create the distancemap (this step takes some time, approx. 1 hour per subject)
+```
+distancemap -i $VENTRICLEMASK_FLAIR -m $T1_MASK_IN_FLAIR -o $DISTANCEMAP
+```
+- create periventricular and deep white matter masks for filtering. we add the ventricles to the periventricular masks to smoothen the borders and to assure that no periventricular lesions are cut out from the mask.
+```
+fslmaths $DISTANCEMAP -uthr 10 -bin $WMMASK_peri
+fslmaths $WMMASK_peri -add $VENTRICLEMASK_FLAIR -bin $WMMASK_peri
+fslmaths $DISTANCEMAP -thr 10 -bin $WMMASK_deep
+```
+
+## Output
+This first script is already quite big. What output do we get from it?
+
+
+# Segmentation - wmh_02_segment
+# Combination - wmh_03_combine
+# Post-processing - wmh_04_postproc
+# Find the right threshold
