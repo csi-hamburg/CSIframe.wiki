@@ -22,7 +22,7 @@ The pipeline for the WMH segmentation contains several steps. It is important to
 - a brain mask in T1-space
 - a warpfield from T1 to MNI-space
 - an MNI template in two forms: 1) whole, and 2) brain-extracted
-- freesurfer output
+- freesurfer output (for this, run [Functional-MRI-processing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing))
 
 # Applied commands
 
