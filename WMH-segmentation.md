@@ -9,6 +9,21 @@ The pipeline for the WMH segmentation contains several steps. It is important to
 - wmh_threshold_finder_01
 - wmh_threshold_finder_02
 
+## Prerequisites
+### Software
+- fsl
+- freesurfer
+- mrtrix
+- antsrnet
+
+### Data
+- a FLAIR image, without any preprocessing
+- a preprocessed T1-image
+- a brain mask in T1-space
+- a warpfield from T1 to MNI-space
+- an MNI template in two forms: 1) whole, and 2) brain-extracted
+- freesurfer output
+
 # Applied commands
 
 
