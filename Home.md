@@ -7,5 +7,4 @@ Welcome to the hummel_processing wiki!
   * Functional MRI processing
      * [rsfMRI Preprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing)
      * [Functional Connectome Reconstruction](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-Connectome-Reconstruction)
-  * WMH Segmentation
-     * [
+  * [WMH segmentation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-segmentation)
