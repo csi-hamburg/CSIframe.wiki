@@ -21,10 +21,12 @@ The pipeline for the WMH segmentation contains several steps. It is important to
 - a preprocessed T1-image
 - a brain mask in T1-space
 - a warpfield from T1 to MNI-space
-- an MNI template in two forms: 1) whole, and 2) brain-extracted
+- an MNI template in two forms: 1) whole, and 2) brain-extracted. We used the [tpl-MNI152NLin2009cAsym templates from templateflow](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)
 - freesurfer output (for this, run [Functional-MRI-processing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing))
+- if you want to use the bianca algorithm for the segmentation, you need additional input (see below)
 
 # Applied commands
+## preprocessing
 
 
 
