@@ -26,7 +26,37 @@ The pipeline for the WMH segmentation contains several steps. It is important to
 - if you want to use the bianca algorithm for the segmentation, you need additional input (see below)
 
 # Applied commands
-## preprocessing
+## Preprocessing - wmh_01_prep
+- T1 brain extraction
+```
+fslmaths $T1 -mul $T1_MASK $T1_BRAIN
+```
+- T1 registration in FLAIR
+```
+antsRegistration \
+--output [ $T1_TO_FLAIR_WARP_pre, $T1_IN_FLAIR ] \
+--collapse-output-transforms 0 \
+--dimensionality 3 \
+--initial-moving-transform [ $FLAIR, $T1, 1 ] \
+--initialize-transforms-per-stage 0 \
+--interpolation Linear \
+--transform Rigid[ 0.1 ] \
+--metric MI[ $FLAIR, $T1, 1, 32, Regular, 0.25 ] \
+--convergence [ 10000x111110x11110x100, 1e-08, 10 ] \
+--smoothing-sigmas 3.0x2.0x1.0x0.0vox \
+--shrink-factors 8x4x2x1 \
+--use-estimate-learning-rate-once 1 \
+--use-histogram-matching 1 \
+--winsorize-image-intensities [ 0.005, 0.995 ] \
+--write-composite-transform 1
+```
+- register T1 mask to FLAIR
+```
+antsApplyTransforms -d 3 -i $T1_MASK -r $FLAIR -t $T1_TO_FLAIR_WARP -o $T1_MASK_IN_FLAIR
+fslmaths $T1_MASK_IN_FLAIR -thr 0.95 -bin $T1_MASK_IN_FLAIR
+```
+- 
+
 
 
 
