@@ -1,13 +1,7 @@
 # Pipeline description
-This pipeline contains the preprocessing of the anatomical images for the WMH segmentation, the WMH segmentation (with choosing which algorithm to run) and the evaluation of the segmentations (if necessary - you need manual masks for this). Moreover, it contains a post-processing script which serves additional output after the segmentation itself.
+This pipeline contains the preprocessing of the anatomical images for the WMH segmentation.
 
-The pipeline for the WMH segmentation contains several steps. It is important to know, that some scripts require the output of other scripts. Therefore, scripts are named numerically when they have a dependence. The scripts are the following:
-- wmh_01_prep
-- wmh_02_segment
-- wmh_03_combine
-- wmh_04_postproc
-- wmh_threshold_finder_01
-- wmh_threshold_finder_02
+The pipeline for the WMH segmentation contains several steps. It is important to know, that some scripts require the output of other scripts. Therefore, scripts are named numerically when they have a dependence. This script does not have dependencies with other scripts, it is the first to run. 
 
 ## Prerequisites
 ### Software
@@ -23,16 +17,14 @@ The pipeline for the WMH segmentation contains several steps. It is important to
 - a warpfield from T1 to MNI-space
 - an MNI template in two forms: 1) whole, and 2) brain-extracted. We used the [tpl-MNI152NLin2009cAsym templates from templateflow](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)
 - freesurfer output (for this, run [Functional-MRI-processing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing))
-- if you want to use the bianca algorithm for the segmentation, you need additional input (see below)
 
-# Preprocessing - wmh_01_prep
-## Applied commands
+# Applied commands
 Anatomy of this script:
 1) The first part contains the main preprocessing steps
 2) Part 2 creates an ultimate white matter mask, with which we can later filter all lesions. This part is a big, ugly monster, but necessary. 
 3) In the last part, we create distance maps with which we can later differentiate between periventricular and deep WMH.
 
-### Main preprocessing steps
+## Main preprocessing steps
 - T1 brain extraction
 ```
 fslmaths $T1 -mul $T1_MASK $T1_BRAIN
@@ -88,7 +80,7 @@ mri_convert $T1_IN_FLAIR $T1_IN_FLAIR_nii
 mri_convert $FLAIR $FLAIR_nii
 ```
 
-### Creation of white matter mask - a big, ugly monster
+## Creation of white matter mask - a big, ugly monster
 The single steps of these commands are:
 - registration from fsaverage space to single-subject space with mri_label2vol and conversion from .mgz file type to nifti
 - creation of white matter mask
@@ -127,7 +119,7 @@ fslmaths $BRAINWITHOUTRIBBON_MASK_FLAIR -bin $BRAINWITHOUTRIBBON_MASK_FLAIR
 ```
 
 
-### Creation of distance maps
+## Creation of distance maps
 - register the ventriclemask to FLAIR
 ```
 antsApplyTransforms -i $VENTRICLEMASK_T1 -r $FLAIR -t $T1_TO_FLAIR_WARP -o $VENTRICLEMASK_FLAIR
@@ -144,15 +136,10 @@ fslmaths $WMMASK_peri -add $VENTRICLEMASK_FLAIR -bin $WMMASK_peri
 fslmaths $DISTANCEMAP -thr 10 -bin $WMMASK_deep
 ```
 
-## Output
+# Output
 This first script is already quite big. What output do we get from it?
 - processed T1 images: brain-extracted T1, T1 registered to FLAIR (nii.gz + nii)
 - processed FLAIR images: bias-corrected FLAIR, brain-extracted FLAIR, bias-corrected + brain-extracted FLAIR. All these images are registered to three spaces: FLAIR, T1 + MNI. Moreover, the "original" FLAIR (unregistered, not bias-corrected, not brain-extracted) is converted to nii 
 - warp fields: warp field from T1 to FLAIR, warp field from FLAIR to T1 (dont be confused, it is not called FLAIR to T1 but T1_to_FLAIR_Inverse)
 - distancemap (in FLAIR space)
 - masks: brain mask in FLAIR, white matter mask in T1, ventricle mask in T1 + FLAIR, filtering mask in T1 + FLAIR, periventricular white matter mask + deep white matter mask in FLAIR
-
-# Segmentation - wmh_02_segment
-# Combination - wmh_03_combine
-# Post-processing - wmh_04_postproc
-# Find the right threshold
