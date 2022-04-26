@@ -1,8 +1,6 @@
 # Pipeline description
 This pipeline contains the preprocessing of the anatomical images for the WMH segmentation.
 
-The pipeline for the WMH segmentation contains several steps. It is important to know, that some scripts require the output of other scripts. Therefore, scripts are named numerically when they have a dependence. This script does not have dependencies with other scripts, it is the first to run. 
-
 ## Prerequisites
 ### Software
 - fsl
