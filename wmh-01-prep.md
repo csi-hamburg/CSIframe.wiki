@@ -65,7 +65,7 @@ This first script is already quite big. What output do we get from it?
 - processed T1 images: brain-extracted T1, T1 registered to FLAIR (nii.gz + nii)
 - processed FLAIR images: bias-corrected FLAIR, brain-extracted FLAIR, bias-corrected + brain-extracted FLAIR. All these images are registered to three spaces: FLAIR, T1 + MNI. Moreover, the "original" FLAIR (unregistered, not bias-corrected, not brain-extracted) is converted to nii 
 - warp fields: warp field from T1 to FLAIR, warp field from FLAIR to T1 (dont be confused, it is not called FLAIR to T1 but T1_to_FLAIR_Inverse)
-- distancemap (in FLAIR, T1 and MNI space)
+- distancemap in FLAIR/T1/MNI
 - masks: 
      - brain mask in FLAIR
      - white matter mask in T1/FLAIR/MNI
