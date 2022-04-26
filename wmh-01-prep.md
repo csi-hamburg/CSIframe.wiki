@@ -10,9 +10,9 @@ This pipeline contains the preprocessing of the anatomical images for the WMH se
 
 ### Data
 - a FLAIR image, without any preprocessing
-- a preprocessed T1-image
-- a brain mask in T1-space
-- a warpfield from T1 to MNI-space
+- a preprocessed T1-image (from fmriprep -> add WIKI page when available)
+- a brain mask in T1-space (from fmriprep -> add WIKI page when available)
+- a warpfield from T1 to MNI-space (from fmriprep -> add WIKI page when available)
 - an MNI template in two forms: 1) whole, and 2) brain-extracted. We used the [tpl-MNI152NLin2009cAsym templates from templateflow](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)
 - freesurfer output (for this, run [Functional-MRI-processing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing))
 
