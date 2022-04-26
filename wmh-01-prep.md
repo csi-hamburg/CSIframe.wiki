@@ -10,11 +10,12 @@ This pipeline contains the preprocessing of the anatomical images for the WMH se
 
 ### Data
 - a FLAIR image, without any preprocessing
-- a preprocessed T1-image (from fmriprep -> add WIKI page when available)
-- a brain mask in T1-space (from fmriprep -> add WIKI page when available)
-- a warpfield from T1 to MNI-space (from fmriprep -> add WIKI page when available)
-- an MNI template in two forms: 1) whole, and 2) brain-extracted. We used the [tpl-MNI152NLin2009cAsym templates from templateflow](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)
-- freesurfer output (for this, run [Functional-MRI-processing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing))
+- for all of the following, run [Functional-MRI-processing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing):
+     - a preprocessed T1-image 
+     - a brain mask in T1-space 
+     - a warpfield from T1 to MNI-space
+     - an MNI template in two forms: 1) whole, and 2) brain-extracted. We used the [tpl-MNI152NLin2009cAsym templates from templateflow](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)
+     - freesurfer output 
 
 # Applied commands
 Anatomy of this script:
@@ -23,121 +24,51 @@ Anatomy of this script:
 3) In the last part, we create distance maps with which we can later differentiate between periventricular and deep WMH.
 
 ## Main preprocessing steps
-- T1 brain extraction
-```
-fslmaths $T1 -mul $T1_MASK $T1_BRAIN
-```
-- T1 registration in FLAIR
-```
-antsRegistration \
---output [ $T1_TO_FLAIR_WARP_pre, $T1_IN_FLAIR ] \
---collapse-output-transforms 0 \
---dimensionality 3 \
---initial-moving-transform [ $FLAIR, $T1, 1 ] \
---initialize-transforms-per-stage 0 \
---interpolation Linear \
---transform Rigid[ 0.1 ] \
---metric MI[ $FLAIR, $T1, 1, 32, Regular, 0.25 ] \
---convergence [ 10000x111110x11110x100, 1e-08, 10 ] \
---smoothing-sigmas 3.0x2.0x1.0x0.0vox \
---shrink-factors 8x4x2x1 \
---use-estimate-learning-rate-once 1 \
---use-histogram-matching 1 \
---winsorize-image-intensities [ 0.005, 0.995 ] \
---write-composite-transform 1
-```
-- register T1 mask to FLAIR
-```
-antsApplyTransforms -d 3 -i $T1_MASK -r $FLAIR -t $T1_TO_FLAIR_WARP -o $T1_MASK_IN_FLAIR
-fslmaths $T1_MASK_IN_FLAIR -thr 0.95 -bin $T1_MASK_IN_FLAIR
-```
-- FLAIR bias-correction
-```
-N4BiasFieldCorrection -d 3 -i $FLAIR -x $T1_MASK_IN_FLAIR -o $FLAIR_BIASCORR --verbose 1
-```
-- FLAIR brain-extraction
-```
-fslmaths $FLAIR -mul $T1_MASK_IN_FLAIR $FLAIR_BRAIN
-fslmaths $FLAIR_BIASCORR -mul $T1_MASK_IN_FLAIR $FLAIR_BRAIN_BIASCORR
-```
-- register FLAIR to T1
-```
-antsApplyTransforms -d 3 -i $FLAIR_BRAIN_BIASCORR -r $T1_BRAIN -t $FLAIR_TO_T1_WARP -o $FLAIR_BRAIN_BIASCORR_IN_T1
-antsApplyTransforms -d 3 -i $FLAIR_BIASCORR -r $T1 -t $FLAIR_TO_T1_WARP -o $FLAIR_BIASCORR_IN_T1
-antsApplyTransforms -d 3 -i $FLAIR_BRAIN -r $T1_BRAIN -t $FLAIR_TO_T1_WARP -o $FLAIR_BRAIN_IN_T1
-```
-- register FLAIR to MNI
-```
-antsApplyTransforms -d 3 -i $FLAIR_BRAIN_BIASCORR -r $MNI_TEMPLATE -o $FLAIR_BRAIN_BIASCORR_IN_MNI -t $FLAIR_TO_T1_WARP -t $T1_TO_MNI_WARP
-antsApplyTransforms -d 3 -i $FLAIR_BIASCORR -r $MNI_TEMPLATE_SKULL -o $FLAIR_BIASCORR_IN_MNI -t $FLAIR_TO_T1_WARP -t $T1_TO_MNI_WARP
-antsApplyTransforms -d 3 -i $FLAIR_BRAIN -r $MNI_TEMPLATE -o $FLAIR_BRAIN_IN_MNI -t $FLAIR_TO_T1_WARP -t $T1_TO_MNI_WARP
-```
-- convert T1 and FLAIR from nii.gz to nii (we need this for LGA and LPA algorithms)
-```
-mri_convert $T1_IN_FLAIR $T1_IN_FLAIR_nii
-mri_convert $FLAIR $FLAIR_nii
-```
+- T1 brain extraction (CMD_T1_EXTRACT_BRAIN)
+- T1 registration in FLAIR (CMD_T1_TO_FLAIR)
+- register T1 mask to FLAIR (CMD_T1_MASK_TO_FLAIR and CMD_THRESHOLD_MASK)
+- FLAIR bias-correction (CMD_BIASCORR_FLAIR)
+- FLAIR brain-extraction (CMD_FLAIR_BRAIN_EXTRACT and CMD_FLAIR_BRAIN_BIASCORR_EXTRACT)
+- register FLAIR to T1 (CMD_FLAIR_BRAIN_BIASCORR_IN_T1, CMD_FLAIR_BIASCORR_IN_T1 and CMD_FLAIR_BRAIN_IN_T1)
+- register FLAIR to MNI (CMD_FLAIR_BRAIN_BIASCORR_IN_MNI, CMD_FLAIR_BIASCORR_IN_MNI and CMD_FLAIR_BRAIN_IN_MNI)
+- convert T1 and FLAIR from nii.gz to nii (we need this for LGA and LPA algorithms; CMD_convert_T1 and CMD_convert_FLAIR)
 
-## Creation of white matter mask - a big, ugly monster
+## Creation of white matter mask
+We will not save all the output that is created, because 90% of the files are just temporary files that we do not need again. The only files that we save are the white matter masks, the ventricle masks and the finalized mask for the filtering. The rest will not be saved. If you need additional output, change the path of the output file in the script from "/tmp/.." to "$OUT_DIR/.."
+
+All the masks used in this part are output from freesurfer run within [Functional-MRI-processing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing).
+
 The single steps of these commands are:
-- registration from fsaverage space to single-subject space with mri_label2vol and conversion from .mgz file type to nifti
-- creation of white matter mask
-- extraction of WMH segmented by freesurfer
-- creation of ventricle mask
-- combining the white matter mask, the WMH mask and the ventricle mask into one file
-- creation of ribbon mask (the cortex). After creation, we dilate the ribbon twice. We experienced that this mask has the optimal size, it will cut out all cortical voxels that were accidentially segmented as WMH without cutting out WMH.
-- creation and dilation of a corpus callosum mask. We need this because some algorithms tend to segment alongside the corpus callosum 
-- now, this all goes together by subtracting the regions we do not want to be segmented (ribbon mask and corpus callosum mask) from the T1 mask. Then, we multiply this with the region we are actually interested in (the white matter, the ventricles and the WMH)
-- last step is the registration of this final mask into the FLAIR-space et voilà, we have a filter mask! 
+- registration from fsaverage space to single-subject space with mri_label2vol and conversion from .mgz file type to nifti (CMD_prepare_wmmask and CMD_convert_wmmask)
+- creation of white matter mask (CMD_create_wmmask_right, CMD_create_wmmask_left and CMD_merge_wmmasks)
+- extraction of WMH segmented by freesurfer (CMD_create_freesurferwmh_mask)
+- creation of ventricle mask (CMD_create_ventriclemask_right, CMD_create_ventriclemask_left and CMD_merge_ventriclemasks)
+- combining the white matter mask, the WMH mask and the ventricle mask into one file (CMD_create_ventriclewmmask)
+- creation of ribbon mask (the cortex). After creation, we dilate the ribbon twice. We experienced that this mask has the optimal size, it will cut out all cortical voxels that were accidentially segmented as WMH (happens in nearly all algorithms but especially with BIANCA) without cutting out too much of the actual WMH (CMD_create_ribbonmask_right, CMD_create_ribbonmask_left, CMD_merge_ribbonmasks, CMD_threshold_ribbonmask and CMD_threshold_ribbonmaskagain)
+- creation and dilation of a corpus callosum mask. We need this because some algorithms tend to segment alongside the corpus callosum (CMD_create_cc and CMD_dilate_cc)
+- create masks to cut out additional regions that are not of interest for WMH segmentation, such as caudatus, putamen and pallidum (all scripts between CMD_create_caudate_left and CMD_dilate_pallidum_right)
+- create mask with ventricle slightly smaller than the actual ventricle mask to exclude possible false positive segmentations inside ventricles (mostly happening due to calcification inside ventricles wrongly segmented as WMH). This mask has to be smaller than the actual ventricle mask because otherwise, periventricular WMHs are cut out (CMD_erode_ventriclemask)
+- now, this all goes together by subtracting the regions we do not want to be segmented from the T1 mask and multiply this with the region we are actually interested in (CMD_new_brainmask and CMD_final_mask)
+- last step is the registration of this final mask into the FLAIR-space et voilà, we have a filter mask! (CMD_final_mask_in_FLAIR and CMD_BINARIZE_FINAL_MASK_FLAIR)
 
-
-We will not save all the output that is created, because 90% of the files are just temporary files that we do not need again. The only files that we save are the white matter masks, the ventricle masks and the finalized mask for the filtering. The rest will not be saved. If you need additional output, change the path of the output file from /tmp/.. to $OUT_DIR/...
-```
-mri_label2vol --seg $ASEG_freesurfer --temp $TEMPLATE_native --o $ASEG_native --regheader $ASEG_freesurfer
-mri_convert $ASEG_native $ASEG_nii
-fslmaths $ASEG_nii -thr 41 -uthr 41 -bin $WM_right
-fslmaths $ASEG_nii -thr 2 -uthr 2 -bin $WM_left
-fslmaths $WM_right -add $WM_left -bin $WMMASK_T1
-fslmaths $ASEG_nii -thr 77 -uthr 77 -bin $FREESURFER_WMH
-fslmaths $ASEG_nii -thr 43 -uthr 43 -bin $VENTRICLE_right
-fslmaths $ASEG_nii -thr 4 -uthr 4 -bin $VENTRICLE_left
-fslmaths $VENTRICLE_right -add $VENTRICLE_left -bin $VENTRICLEMASK_T1
-fslmaths $VENTRICLEMASK_T1 -add $WMMASK_T1 -add $FREESURFER_WMH -bin $VENTRICLEWMWMHMASK
-fslmaths $ASEG_nii -thr 42 -uthr 42 -bin $RIBBON_right
-fslmaths $ASEG_nii -thr 3 -uthr 3 -bin $RIBBON_left
-fslmaths $RIBBON_right -add $RIBBON_left -bin $RIBBONMASK
-fslmaths $RIBBONMASK -bin -dilM $RIBBONMASK
-fslmaths $RIBBONMASK -bin -dilM $RIBBONMASK
-fslmaths $ASEG_nii -thr 251 -bin $CCMASK
-fslmaths $CCMASK -bin -dilM $CCMASK
-fslmaths $T1_MASK -sub $RIBBONMASK -sub $CCMASK $BRAINWITHOUTRIBBON_MASK
-fslmaths $BRAINWITHOUTRIBBON_MASK -mul $VENTRICLEWMWMHMASK $BRAINWITHOUTRIBBON_MASK
-antsApplyTransforms -i $BRAINWITHOUTRIBBON_MASK -r $FLAIR -t $T1_TO_FLAIR_WARP -o $BRAINWITHOUTRIBBON_MASK_FLAIR
-fslmaths $BRAINWITHOUTRIBBON_MASK_FLAIR -bin $BRAINWITHOUTRIBBON_MASK_FLAIR
-```
-
+## Registrations
+- registration of ventricle mask to FLAIR and MNI for distancemap (CMD_VENTRICLEMASK_TO_FLAIR, CMD_BINARIZE_VENTRICLEMASK_FLAIR, CMD_VENTRICLEMASK_TO_MNI and CMD_BINARIZE_VENTRICLEMASK_MNI)
+- registration of white matter mask to FLAIR and MNI (CMD_WMMASK_TO_FLAIR, CMD_BINARIZE_WMMASK_FLAIR, CMD_WMMASK_TO_MNI and CMD_BINARIZE_WMMASK_MNI)
+- register brain mask to MNI (CMD_BRAINMASK_TO_MNI and CMD_BINARIZE_BRAINMASK_MNI)
 
 ## Creation of distance maps
-- register the ventriclemask to FLAIR
-```
-antsApplyTransforms -i $VENTRICLEMASK_T1 -r $FLAIR -t $T1_TO_FLAIR_WARP -o $VENTRICLEMASK_FLAIR
-fslmaths $VENTRICLEMASK_FLAIR -bin $VENTRICLEMASK_FLAIR
-```
-- create the distancemap (this step takes some time, approx. 1 hour per subject)
-```
-distancemap -i $VENTRICLEMASK_FLAIR -m $T1_MASK_IN_FLAIR -o $DISTANCEMAP
-```
-- create periventricular and deep white matter masks for filtering. we add the ventricles to the periventricular masks to smoothen the borders and to assure that no periventricular lesions are cut out from the mask.
-```
-fslmaths $DISTANCEMAP -uthr 10 -bin $WMMASK_peri
-fslmaths $WMMASK_peri -add $VENTRICLEMASK_FLAIR -bin $WMMASK_peri
-fslmaths $DISTANCEMAP -thr 10 -bin $WMMASK_deep
-```
+In the next step, we will create distancemaps to retrieve masks for the periventricular and deep white matter space. The periventricular masks will be additionally added with the ventriclemask to smoothen the borders and to assure that no periventricular lesions are cut out from the mask. This will be done in the FLAIR, T1 and MNI space (CMD_create_distancemap, CMD_upperthreshold_distancemap, CMD_make_peri_beautiful, CMD_threshold_distancemap)
+
 
 # Output
 This first script is already quite big. What output do we get from it?
 - processed T1 images: brain-extracted T1, T1 registered to FLAIR (nii.gz + nii)
 - processed FLAIR images: bias-corrected FLAIR, brain-extracted FLAIR, bias-corrected + brain-extracted FLAIR. All these images are registered to three spaces: FLAIR, T1 + MNI. Moreover, the "original" FLAIR (unregistered, not bias-corrected, not brain-extracted) is converted to nii 
 - warp fields: warp field from T1 to FLAIR, warp field from FLAIR to T1 (dont be confused, it is not called FLAIR to T1 but T1_to_FLAIR_Inverse)
-- distancemap (in FLAIR space)
-- masks: brain mask in FLAIR, white matter mask in T1, ventricle mask in T1 + FLAIR, filtering mask in T1 + FLAIR, periventricular white matter mask + deep white matter mask in FLAIR
+- distancemap (in FLAIR, T1 and MNI space)
+- masks: 
+     - brain mask in FLAIR
+     - white matter mask in T1/FLAIR/MNI
+     - ventricle mask in T1/FLAIR/MNI
+     - filtering mask in T1/FLAIR
+     - periventricular white matter mask + deep white matter mask in T1/FLAIR/MNI
