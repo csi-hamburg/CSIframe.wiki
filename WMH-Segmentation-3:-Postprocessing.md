@@ -20,6 +20,7 @@ This script works with data from the AWS client. Since the aws-client cannot dea
 
 # Applied commands
 Anatomy of this script:
+This script registers the WMH masks in MNI and T1 space, creates maps for periventricular and deep WMH 
 - Registration of WMH segmentation in T1 and MNI space
 - create deep and periventricular WMH
 - create normal-appearing white matter masks
