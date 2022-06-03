@@ -23,7 +23,7 @@ Anatomy of this script:
 2) Part 2 creates an ultimate white matter mask, with which we can later filter all lesions. This part is a big, ugly monster, but it is not possible to make it more aesthetic.
 3) In the last part, we create distance maps with which we can later differentiate between periventricular and deep WMH.
 
-## Main preprocessing steps
+## 1. Main preprocessing steps
 - T1 brain extraction (CMD_T1_EXTRACT_BRAIN)
 - T1 registration in FLAIR (CMD_T1_TO_FLAIR)
 - register T1 mask to FLAIR (CMD_T1_MASK_TO_FLAIR and CMD_THRESHOLD_MASK)
@@ -33,7 +33,7 @@ Anatomy of this script:
 - register FLAIR to MNI (CMD_FLAIR_BRAIN_BIASCORR_IN_MNI, CMD_FLAIR_BIASCORR_IN_MNI and CMD_FLAIR_BRAIN_IN_MNI)
 - convert T1 and FLAIR from nii.gz to nii (we need this for LGA and LPA algorithms; CMD_convert_T1 and CMD_convert_FLAIR)
 
-## Creation of white matter mask
+## 2. Creation of white matter mask
 We will not save all the output that is created, because 90% of the files are just temporary files that we do not need again. The only files that we save are the white matter masks, the ventricle masks and the finalized mask for the filtering. The rest will not be saved. If you need additional output, change the path of the output file in the script from "/tmp/.." to "$OUT_DIR/.."
 
 All the masks used in this part are output from freesurfer run within [Functional-MRI-processing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing).
@@ -54,12 +54,12 @@ The single steps of these commands are:
 ![image](https://user-images.githubusercontent.com/50658271/171842975-b9c6293d-bdf6-4ce7-811d-b79c24dfccf7.png)
 -> one example image. You can see, that the outer side of the ventricles are also covered to not miss periventricular lesions. Moreover, subcortical grey matter regions are cut out. The cortex is excluded plus an area surrounding the cortex. We tried to find the perfect balance between excluding false positive segmentations from the cortex and missing false negative lesions close to the cortex. Since lesions close to the cortex were rare, a good solution was to dilate the cortical mask 2 to fully avoid false positive segmentations of the cortex. The corpus callosum is cut out as well (as visible in slice 5).
 
-## Registrations
+## 3.1 Registrations
 - registration of ventricle mask to FLAIR and MNI for distancemap (CMD_VENTRICLEMASK_TO_FLAIR, CMD_BINARIZE_VENTRICLEMASK_FLAIR, CMD_VENTRICLEMASK_TO_MNI and CMD_BINARIZE_VENTRICLEMASK_MNI)
 - registration of white matter mask to FLAIR and MNI (CMD_WMMASK_TO_FLAIR, CMD_BINARIZE_WMMASK_FLAIR, CMD_WMMASK_TO_MNI and CMD_BINARIZE_WMMASK_MNI)
 - register brain mask to MNI (CMD_BRAINMASK_TO_MNI and CMD_BINARIZE_BRAINMASK_MNI)
 
-## Creation of distance maps
+## 3.2 Creation of distance maps
 In the next step, we will create distancemaps to retrieve masks for the periventricular and deep white matter space. The periventricular masks will be additionally added with the ventriclemask to smoothen the borders and to assure that no periventricular lesions are cut out from the mask. This will be done in the FLAIR, T1 and MNI space (CMD_create_distancemap*, CMD_upperthreshold_distancemap*, CMD_make_peri_beautiful*, CMD_threshold_distancemap*)
 
 
