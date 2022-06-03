@@ -37,3 +37,4 @@ When starting this script from 01_pipelines_submission, some initial options can
 Anatomy of this script: the script contains one big if-statement, each condition representing one algorithm which is applied on all data.
 
 # Output
+For each algorithm, the output has the same name (${1}_ses-${SESSION}_space-FLAIR_desc-wmh_desc-${ALGORITHM}_mask.nii.gz) and is located in a subdirectory within the subjectdir. For example, for subject 001, the output is saved in subject001/SESSION/anat/ALGORITHM_name/sub001_SESSION_space-FLAIR_desc-wmh_desc-${ALGORITHM}_mask.nii.gz. This final mask is a binarized mask.
