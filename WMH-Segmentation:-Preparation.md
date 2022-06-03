@@ -20,7 +20,7 @@ This pipeline contains the preprocessing of the anatomical images for the WMH se
 # Applied commands
 Anatomy of this script:
 1) The first part contains the main preprocessing steps
-2) Part 2 creates an ultimate white matter mask, with which we can later filter all lesions. This part is a big, ugly monster, but necessary. 
+2) Part 2 creates an ultimate white matter mask, with which we can later filter all lesions. This part is a big, ugly monster, but it is not possible to make it more aesthetic.
 3) In the last part, we create distance maps with which we can later differentiate between periventricular and deep WMH.
 
 ## Main preprocessing steps
@@ -46,7 +46,7 @@ The single steps of these commands are:
 - combining the white matter mask, the WMH mask and the ventricle mask into one file (CMD_create_ventriclewmmask)
 - creation of ribbon mask (the cortex). After creation, we dilate the ribbon twice. We experienced that this mask has the optimal size, it will cut out all cortical voxels that were accidentially segmented as WMH (happens in nearly all algorithms but especially with BIANCA) without cutting out too much of the actual WMH (CMD_create_ribbonmask_right, CMD_create_ribbonmask_left, CMD_merge_ribbonmasks, CMD_threshold_ribbonmask and CMD_threshold_ribbonmaskagain)
 - creation and dilation of a corpus callosum mask. We need this because some algorithms tend to segment alongside the corpus callosum (CMD_create_cc and CMD_dilate_cc)
-- create masks to cut out additional regions that are not of interest for WMH segmentation, such as caudatus, putamen and pallidum (all scripts between CMD_create_caudate_left and CMD_dilate_pallidum_right)
+- create masks to cut out additional regions that are not of interest for WMH segmentation, such as caudatus, putamen and pallidum (all commands between CMD_create_caudate_left and CMD_dilate_pallidum_right)
 - create mask with ventricle slightly smaller than the actual ventricle mask to exclude possible false positive segmentations inside ventricles (mostly happening due to calcification inside ventricles wrongly segmented as WMH). This mask has to be smaller than the actual ventricle mask because otherwise, periventricular WMHs are cut out (CMD_erode_ventriclemask)
 - now, this all goes together by subtracting the regions we do not want to be segmented from the T1 mask and multiply this with the region we are actually interested in (CMD_new_brainmask and CMD_final_mask)
 - last step is the registration of this final mask into the FLAIR-space et voilà, we have a filter mask! (CMD_final_mask_in_FLAIR and CMD_BINARIZE_FINAL_MASK_FLAIR)
@@ -57,7 +57,7 @@ The single steps of these commands are:
 - register brain mask to MNI (CMD_BRAINMASK_TO_MNI and CMD_BINARIZE_BRAINMASK_MNI)
 
 ## Creation of distance maps
-In the next step, we will create distancemaps to retrieve masks for the periventricular and deep white matter space. The periventricular masks will be additionally added with the ventriclemask to smoothen the borders and to assure that no periventricular lesions are cut out from the mask. This will be done in the FLAIR, T1 and MNI space (CMD_create_distancemap, CMD_upperthreshold_distancemap, CMD_make_peri_beautiful, CMD_threshold_distancemap)
+In the next step, we will create distancemaps to retrieve masks for the periventricular and deep white matter space. The periventricular masks will be additionally added with the ventriclemask to smoothen the borders and to assure that no periventricular lesions are cut out from the mask. This will be done in the FLAIR, T1 and MNI space (CMD_create_distancemap*, CMD_upperthreshold_distancemap*, CMD_make_peri_beautiful*, CMD_threshold_distancemap*)
 
 
 # Output
