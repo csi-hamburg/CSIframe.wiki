@@ -11,7 +11,9 @@ This pipeline contains the postprocessing of the segmented WMH.
 ### Data
 - run [Step1: WMH Segmentation 1](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-1:-Preparation)
 - run [Step2: WMH Segmentation 2](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-2)
-- run [fmriprep]()
+- run [fmriprep](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing):
+- [tpl-MNI152NLin2009cAsym templates from templateflow](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)
+- run [qsiprep]()
 
 ## Initial start
 This script works with data from the AWS client. Since the aws-client cannot deal with more than one download at the same time, we have to run the script sequentially and not in parallel. This also means that we cannot run all subjects at the same time (because that would take more than maximum time limit of 2 days) but have to start them in blocks. Therefore, this script needs a list of subjects as input. You can start the script by running "01_pipelines_submission.sh $(cat $SUBJECTLIST)". You can automatically generate lists of 100 subjects from all subjects by running 01_pipelines_submission.sh with the command "04_postproc_define_subs". This command takes all subjects and creates lists with 100 subjects. If you want to change the number of subjects per list, just change the SUBJS_PER_NODE in the 01_pipelines_submission.sh in both the "04_postproc_define_subs" step AND in the "04_postproc" step.
