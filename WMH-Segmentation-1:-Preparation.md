@@ -51,6 +51,9 @@ The single steps of these commands are:
 - now, this all goes together by subtracting the regions we do not want to be segmented from the T1 mask and multiply this with the region we are actually interested in (CMD_new_brainmask and CMD_final_mask)
 - last step is the registration of this final mask into the FLAIR-space et voilà, we have a filter mask! (CMD_final_mask_in_FLAIR and CMD_BINARIZE_FINAL_MASK_FLAIR)
 
+![image](https://user-images.githubusercontent.com/50658271/171842975-b9c6293d-bdf6-4ce7-811d-b79c24dfccf7.png)
+-> one example image. You can see, that the outer side of the ventricles are also covered to not miss periventricular lesions. Moreover, subcortical grey matter regions are cut out. The cortex is excluded plus an area surrounding the cortex. We tried to find the perfect balance between excluding false positive segmentations from the cortex and missing false negative lesions close to the cortex. Since lesions close to the cortex were rare, a good solution was to dilate the cortical mask 2 to fully avoid false positive segmentations of the cortex. The corpus callosum is cut out as well (as visible in slice 5).
+
 ## Registrations
 - registration of ventricle mask to FLAIR and MNI for distancemap (CMD_VENTRICLEMASK_TO_FLAIR, CMD_BINARIZE_VENTRICLEMASK_FLAIR, CMD_VENTRICLEMASK_TO_MNI and CMD_BINARIZE_VENTRICLEMASK_MNI)
 - registration of white matter mask to FLAIR and MNI (CMD_WMMASK_TO_FLAIR, CMD_BINARIZE_WMMASK_FLAIR, CMD_WMMASK_TO_MNI and CMD_BINARIZE_WMMASK_MNI)
