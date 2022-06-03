@@ -29,6 +29,7 @@ Anatomy of this script:
 - Lesion Filling of T1
 
 ## Registration of WMH segmentation in T1 and MNI space
+
 ## create deep and periventricular WMH
 ## create normal-appearing white matter masks
 ## Register segmentation into T1-acpc-MNI space (the space in which the connectome by qsiprep is)
