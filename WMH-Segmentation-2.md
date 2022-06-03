@@ -12,7 +12,25 @@ This pipeline contains the segmentation of WMH.
 - output from [WMH Segmentation: Preparation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-1:-Preparation)
 
 # Initial start
-When starting this script from [01_pipelines_submission](https://github.com/csi-hamburg/hummel_processing/01_pipelines_submission.sh)
+When starting this script from 01_pipelines_submission, some initial options can be set:
+* the algorithm to use: currently available are:
+  * [antsrnet](https://github.com/ANTsX/ANTsRNet)
+  * [bianca](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BIANCA) which is implemented in FSL
+  * [LOCATE](https://git.fmrib.ox.ac.uk/vaanathi/LOCATE-BIANCA). IMPORTANT: we had to apply some changes to the officially published scripts to have them running for us, they are available on the hummel cluster and uploaded in a [github-repository by carlo-may](https://github.com/carlo-may/LOCATE_updated-scripts)
+  * [lga](https://www.applied-statistics.de/lst.html), part of the Lesion Segmentation Toolbox
+  * [lpa](https://www.applied-statistics.de/lst.html), also part of the Lesion Segmentation Toolbox
+  * [samseg](https://surfer.nmr.mgh.harvard.edu/fswiki/Samseg), implemented in Freesurfer
+* for antsrnet, you can also choose between segmentation on bias-corrected or uncorrected FLAIR images. This option was set off for the other algorithms because 1) samseg, LGA and LPA do not recommend prior bias-correction; and 2) bianca and LOCATE need a training dataset as input and our training dataset is based on uncorrected FLAIR images. If you have different data and would like to have the option to do biascorrection, apply the following changes in the "bianca" or "LOCATE" section in the 01_pipelines_submission.sh script from 
+    > echo "because the data are training data, no bias correction happened. Automatically set to NO."
+
+    > BIASCORR=n; export BIASCORR
+
+    to 
+
+    > echo "do you want to perform bias-correction on the FLAIR image? (y/n)"
+
+    > read BIASCORR; export BIASCORR
+
 
 # Applied commands
 Anatomy of this script:
