@@ -9,7 +9,7 @@ This pipeline contains the segmentation of WMH.
 - antsrnet
 
 ### Data
-- output from [WMH-Segmentation-1:-Preprocessing]
+- output from [WMH Segmentation: Preparation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-1:-Preparation)
 
 # Applied commands
 Anatomy of this script:
