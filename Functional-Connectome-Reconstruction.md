@@ -12,9 +12,6 @@ https://github.com/csi-hamburg/hummel_processing/blob/main/pipelines/xcpengine/x
 
 ## Outputs
 Based on [xcpengine documentation](https://fmriprep.org/en/stable/outputs.html).
-
-### func
-
 | Name | Content |
 | - | - | 
 | xcpengine/*/fcon/atlas/ | |
