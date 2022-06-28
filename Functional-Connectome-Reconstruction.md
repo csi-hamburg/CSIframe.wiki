@@ -11,7 +11,7 @@ The functional stream of xcpEngine operates on fMRIprep outputs (`*_space-MNI152
 https://github.com/csi-hamburg/hummel_processing/blob/main/pipelines/xcpengine/xcpengine.sh
 
 ## Outputs
-Taken from [xcpengine documentation](https://fmriprep.org/en/stable/outputs.html).
+Based on [xcpengine documentation](https://fmriprep.org/en/stable/outputs.html).
 
 ### func
 
