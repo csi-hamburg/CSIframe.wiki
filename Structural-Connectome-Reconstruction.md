@@ -25,6 +25,7 @@ https://github.com/csi-hamburg/hummel_processing/blob/main/pipelines/qsiprep/qsi
 ```
 | Name | Content |
 | - | - | 
+| qsirecon/*/ | |
 | *_atlas.mif.gz | each atlas volume saved as .mif.gz |
 | *_atlas.nii.gz | each atlas volume saved as .nii.gz |
 | *_mrtrixLUT.txt | each atlas mrtrix look up table |
