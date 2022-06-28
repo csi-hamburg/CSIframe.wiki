@@ -23,20 +23,22 @@ https://github.com/csi-hamburg/hummel_processing/blob/main/pipelines/qsiprep/qsi
 ## Outputs
 
 ```
-*_atlas.mif.gz each atlas volume saved as .mif.gz 
-*_atlas.nii.gz each atlas volume saved as .nii.gz
-*_mrtrixLUT.txt each atlas mrtrix look up table
-*_origLUT.txt each atlas original look up table
-*csfFODmtnormed_ss3tcsd.mif.gz normalized csfFODs
-*csfFOD_ss3tcsd.txt csfFODs
-*gmFODmtnormed_ss3tcsd.mif.gz normalized gmFODs
-*gmFOD_ss3tcsd.txt gmFODs
-*mtinliermask_ss3tcsd.nii.gz
-*mtnorm_ss3tcsd.nii.gz
-*siftweights_ifod2.csv SIFT2 weights
-*wmFODmtnormed_ss3tcsd.mif.gz normalized wmFODs
-*wmFOD_ss3tcsd.txt wmFODs
-*dhollanderconnectome.mat mat-file with connectomes of all atlases
+| Name | Content |
+| - | - | 
+| *_atlas.mif.gz | each atlas volume saved as .mif.gz |
+| *_atlas.nii.gz | each atlas volume saved as .nii.gz |
+| *_mrtrixLUT.txt | each atlas mrtrix look up table |
+| *_origLUT.txt | each atlas original look up table |
+| *csfFODmtnormed_ss3tcsd.mif.gz | normalized csfFODs |
+| *csfFOD_ss3tcsd.txt | csfFODs |
+| *gmFODmtnormed_ss3tcsd.mif.gz | normalized gmFODs |
+| *gmFOD_ss3tcsd.txt | gmFODs |
+| *mtinliermask_ss3tcsd.nii.gz |  |
+| *mtnorm_ss3tcsd.nii.gz | |
+| *siftweights_ifod2.csv | SIFT2 weights |
+| *wmFODmtnormed_ss3tcsd.mif.gz | normalized wmFODs |
+| *wmFOD_ss3tcsd.txt | wmFODs |
+| *dhollanderconnectome.mat | mat-file with connectomes of all atlases |
 ```
 
 ## Address dataset idiosyncrasies
