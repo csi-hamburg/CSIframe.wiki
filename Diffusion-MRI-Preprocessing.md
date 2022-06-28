@@ -59,6 +59,7 @@ Taken from [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/prep
     | *T1w_class-GM_probtissue.nii.gz | Tissue probability map GM |
     | *T1w_class-WM_probtissue.nii.gz | Tissue probability map WM |
     | *T1w_dtissue.nii.gz | Tissue class map derived using FAST |
+
     | *T1w_preproc.nii.gz | Bias field corrected T1w file, using ANTS’ N4BiasFieldCorrection |
     | *T1w_space-MNI152NLin2009cAsym_brainmask.nii.gz | Same as _brainmask above, but in MNI space |
     | *T1w_space-MNI152NLin2009cAsym_class-CSF_probtissue.nii.gz | Tissue probability map WM in MNI |
