@@ -1,4 +1,4 @@
-Morphometric analysis based on T1w with the [Computational Anatomy Toolbox](http://www.neuro.uni-jena.de/cat12-html/cat.html).
+Reconstruction of functional connectomes from rsfMRI data is achieved by utilising the `fc` module of [xcpEngine](https://xcpengine.readthedocs.io/).
 
 ## Pipeline description
 * ICA-AROMA
