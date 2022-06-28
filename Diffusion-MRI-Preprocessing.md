@@ -48,11 +48,16 @@ In case B0s were acquired homogenously SyN SDC is used by providing the flags `-
 ## Inputs
 | Name | Content |
 | - | - |
-| in raw_bids/dwi/ | |
+| | |
+| raw_bids/*/dwi/ | |
 | *acq-AP_dwi.nii.gz | DWI |
-| *acq-AP_dwi.json  | JSON sidecar |
-| acq-AP_dwi.bvec  | bvecs |
+| *acq-AP_dwi.json  | DWI JSON sidecar |
+| *acq-AP_dwi.bvec  | bvecs |
 | *acq-AP_dwi.bval  | bvals |
+| | |
+| raw_bids/*/anat | |
+| *_T1w.nii.gz | T1w |
+| *_T1w.json | T1w JSON sidecar |
 
 
 ## Outputs
@@ -77,13 +82,13 @@ Based on the [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/pr
 | *T1w_target-MNI152NLin2009cAsym_warp.h5 | Composite (warp and affine) transform to transform T1w into MNI space |
 
 ### dwi
-| |  |
+| Name | Content |
 | - | - |
 | *_confounds.tsv | A tab-separated value file with one column per calculated confound and one row per timepoint/volume |
 
 Volumetric output spaces include T1w (default) and MNI152NLin2009cAsym.
 
-|  |  |
+| Name  | Content  |
 | - | - |
 | *dwiref.nii.gz | The b0 template |
 | *desc-brain_mask.nii.gz | The generous brain mask that should be reduced probably |
