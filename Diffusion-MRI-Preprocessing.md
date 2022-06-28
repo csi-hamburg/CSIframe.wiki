@@ -38,7 +38,7 @@ Based on the [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/pr
 | Name | Content |
 | - | - |
 | **qsiprep/anat/** | Default volumetric output spaces include ACPC-aligned and MNI152NLin2009cAsym |
-| *T1w_brainmask.nii.gz | Brain mask derived using ANTs’ antsBrainExtraction.sh |
+| *_desc-brain_mask.nii.gz | Brain mask derived using ANTs’ antsBrainExtraction.sh |
 | *_desc-preproc_T1w.nii.gz | Bias field corrected T1w file, using ANTS’ N4BiasFieldCorrection |
 | *_dseg.nii.gz | Tissue class map derived using FAST in MNI |
 | *_label-CSF_probtissue.nii.gz | Tissue probability map CSF |
