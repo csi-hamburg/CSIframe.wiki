@@ -48,13 +48,12 @@ In case B0s were acquired homogenously SyN SDC is used by providing the flags `-
 ## Inputs
 | Name | Content |
 | - | - |
-| | |
 | **raw_bids/*/dwi/** | |
 | *_dwi.nii.gz | DWI |
 | *_dwi.json  | DWI JSON sidecar |
 | *_dwi.bvec  | bvecs |
 | *_dwi.bval  | bvals |
-| | |
+| - | - |
 | **raw_bids/*/anat** | |
 | *_T1w.nii.gz | T1w |
 | *_T1w.json | T1w JSON sidecar |
@@ -65,23 +64,17 @@ Based on the [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/pr
 
 | Name | Content |
 | - | - |
-| **qsiprep/anat/** | Volumetric output spaces include T1w (ACPC-aligned, default) and MNI152NLin2009cAsym. |
+| **qsiprep/anat/** | Default volumetric output spaces include ACPC-aligned and MNI152NLin2009cAsym |
 | *T1w_brainmask.nii.gz | Brain mask derived using ANTs’ antsBrainExtraction.sh |
-| *T1w_class-CSF_probtissue.nii.gz | Tissue probability map CSF |
-| *T1w_class-GM_probtissue.nii.gz | Tissue probability map GM |
-| *T1w_class-WM_probtissue.nii.gz | Tissue probability map WM |
-| *T1w_dtissue.nii.gz | Tissue class map derived using FAST |
-| *T1w_preproc.nii.gz | Bias field corrected T1w file, using ANTS’ N4BiasFieldCorrection |
-| *T1w_space-MNI152NLin2009cAsym_brainmask.nii.gz | Same as _brainmask above, but in MNI space |
-| *T1w_space-MNI152NLin2009cAsym_class-CSF_probtissue.nii.gz | Tissue probability map WM in MNI |
-| *T1w_space-MNI152NLin2009cAsym_class-GM_probtissue.nii.gz | Tissue probability map WM in MNI |
-| *T1w_space-MNI152NLin2009cAsym_class-WM_probtissue.nii.gz | Tissue probability map WM in MNI |
-| *T1w_space-MNI152NLin2009cAsym_dtissue.nii.gz | Tissue class map derived using FAST in MNI |
-| *T1w_space-MNI152NLin2009cAsym_preproc.nii.gz | Bias field corrected T1w file, using ANTS’ N4BiasFieldCorrection in MNI |
+| *_desc-preproc_T1w.nii.gz | Bias field corrected T1w file, using ANTS’ N4BiasFieldCorrection |
+| *_dseg.nii.gz | Tissue class map derived using FAST in MNI |
+| *_label-CSF_probtissue.nii.gz | Tissue probability map CSF |
+| *_label-GM_probtissue.nii.gz | Tissue probability map GM |
+| *_label-WM_probtissue.nii.gz | Tissue probability map WM |
 | *T1w_space-MNI152NLin2009cAsym_target-T1w_warp.h5 | Composite (warp and affine) transform to map from MNI to T1 space |
 | *T1w_target-MNI152NLin2009cAsym_warp.h5 | Composite (warp and affine) transform to transform T1w into MNI space |
 | - | - |
-| **qsiprep/*/dwi/** | Volumetric output spaces include T1w (ACPC-aligned, default) and MNI152NLin2009cAsym. |
+| **qsiprep/*/dwi/** | Default volumetric output spaces include ACPC-aligned and MNI152NLin2009cAsym |
 | *_confounds.tsv | A tab-separated value file with one column per calculated confound and one row per timepoint/volume |
 | *_desc-ImageQC_dwi.csv | Summary QC measures |
 | *_desc-SliceQC_dwi.json | Slice QC |
