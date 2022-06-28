@@ -50,10 +50,10 @@ In case B0s were acquired homogenously SyN SDC is used by providing the flags `-
 | - | - |
 | | |
 | **raw_bids/*/dwi/** | |
-| *acq-AP_dwi.nii.gz | DWI |
-| *acq-AP_dwi.json  | DWI JSON sidecar |
-| *acq-AP_dwi.bvec  | bvecs |
-| *acq-AP_dwi.bval  | bvals |
+| *_dwi.nii.gz | DWI |
+| *_dwi.json  | DWI JSON sidecar |
+| *_dwi.bvec  | bvecs |
+| *_dwi.bval  | bvals |
 | | |
 | **raw_bids/*/anat** | |
 | *_T1w.nii.gz | T1w |
@@ -63,9 +63,9 @@ In case B0s were acquired homogenously SyN SDC is used by providing the flags `-
 ## Outputs
 Based on the [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/preprocessing.html#preprocessed-data-qsiprep-derivatives).
 
-### anat
 | Name | Content |
 | - | - |
+| **qsiprep/anat/** | |
 | *T1w_brainmask.nii.gz | Brain mask derived using ANTs’ antsBrainExtraction.sh |
 | *T1w_class-CSF_probtissue.nii.gz | Tissue probability map CSF |
 | *T1w_class-GM_probtissue.nii.gz | Tissue probability map GM |
@@ -80,21 +80,17 @@ Based on the [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/pr
 | *T1w_space-MNI152NLin2009cAsym_preproc.nii.gz | Bias field corrected T1w file, using ANTS’ N4BiasFieldCorrection in MNI |
 | *T1w_space-MNI152NLin2009cAsym_target-T1w_warp.h5 | Composite (warp and affine) transform to map from MNI to T1 space |
 | *T1w_target-MNI152NLin2009cAsym_warp.h5 | Composite (warp and affine) transform to transform T1w into MNI space |
-
-### dwi
-| Name | Content |
 | - | - |
+| **qsiprep/*/dwi/** | Volumetric output spaces include T1w (default) and MNI152NLin2009cAsym. |
 | *_confounds.tsv | A tab-separated value file with one column per calculated confound and one row per timepoint/volume |
-
-Volumetric output spaces include T1w (default) and MNI152NLin2009cAsym.
-
-| Name  | Content  |
-| - | - |
-| *dwiref.nii.gz | The b0 template |
-| *desc-brain_mask.nii.gz | The generous brain mask that should be reduced probably |
-| *desc-preproc_dwi.nii.gz | Resampled DWI series including all b0 images. |
-| *desc-preproc_dwi.bval, *desc-preproc_dwi.bvec | FSL-style bvals and bvecs files. These will be incorrectly interpreted by MRTrix, but will work with DSI Studio and Dipy. Use the .b file for MRTrix |
-| *desc-preproc_dwi.b | The gradient table to import data into MRTrix. This and the _dwi.nii.gz can be converted directly to a .mif file using the mrconvert -grad _dwi.b command |
-| *bvecs.nii.gz | Each voxel contains a gradient table that has been adjusted for local rotations introduced by spatial warping |
-| *cnr.nii.gz | Each voxel contains a contrast-to-noise model defined as the variance of the signal model divided by the variance of the error of the signal model |
+| *_desc-ImageQC_dwi.csv | Summary QC measures |
+| *_desc-SliceQC_dwi.json | Slice QC |
+| *_desc-ImageQC_dwi.csv | additional QC including eddy params |
+| *_desc-brain_mask.nii.gz | The generous brain mask that should be reduced probably |
+| *_desc-preproc_dwi.nii.gz | Resampled DWI series including all b0 images. |
+| *_desc-preproc_dwi.bval, *desc-preproc_dwi.bvec | FSL-style bvals and bvecs files. These will be incorrectly interpreted by MRTrix, but will work with DSI Studio and Dipy. Use the .b file for MRTrix |
+| *_desc-preproc_dwi.b | The gradient table to import data into MRTrix. This and the _dwi.nii.gz can be converted directly to a .mif file using the mrconvert -grad _dwi.b command |
+| *_bvecs.nii.gz | Each voxel contains a gradient table that has been adjusted for local rotations introduced by spatial warping |
+| *_cnr.nii.gz | Each voxel contains a contrast-to-noise model defined as the variance of the signal model divided by the variance of the error of the signal model |
+| *_dwiref.nii.gz | The b0 template |
 
