@@ -55,12 +55,10 @@ Taken from [fmriprep documentation](https://fmriprep.org/en/stable/outputs.html)
 | *_desc-confounds_timeseries.json | Confounds json |
 | *_desc-confounds_timeseries.tsv | Confounds TSV |
 | *_desc-MELODIC_mixing.tsv | |
-
 | *_desc-preproc_bold.json | Preprocessed BOLD JSON sidecar | 
 | *_desc-preproc_bold.nii.gz | Preprocessed BOLD image | 
 | *_from-scanner_to-T1w_mode-image_xfm.txt | |
 | *_from-T1w_to-scanner_mode-image_xfm.txt | |
-
 | *_bold.func.gii | BOLD on surface as gifti |
 | *_bold.func.json | BOLD on surface JSON sidecar |
 | *_bold.dtseries.json | BOLD on surface as cifti JSON sidecar |
