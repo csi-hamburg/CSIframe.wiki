@@ -49,13 +49,13 @@ In case B0s were acquired homogenously SyN SDC is used by providing the flags `-
 | Name | Content |
 | - | - |
 | | |
-| raw_bids/*/dwi/ | |
+| ### raw_bids/*/dwi/ | |
 | *acq-AP_dwi.nii.gz | DWI |
 | *acq-AP_dwi.json  | DWI JSON sidecar |
 | *acq-AP_dwi.bvec  | bvecs |
 | *acq-AP_dwi.bval  | bvals |
 | | |
-| raw_bids/*/anat | |
+| ### raw_bids/*/anat | |
 | *_T1w.nii.gz | T1w |
 | *_T1w.json | T1w JSON sidecar |
 
