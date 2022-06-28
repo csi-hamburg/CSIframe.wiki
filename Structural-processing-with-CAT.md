@@ -1,28 +1,43 @@
-Morphometric analysis based on T1w with the [Computational Anatomy Toolbox](http://www.neuro.uni-jena.de/cat12-html/cat.html).
+Morphometric analysis based on T1w employing the [Computational Anatomy Toolbox](http://www.neuro.uni-jena.de/cat12-html/cat.html).
 
 ## Pipeline description
-The functional stream of xcpEngine operates on fMRIprep outputs (`*_space-MNI152NLin2009cAsym_desc-preproc_bold.nii.gz`) to perform denoising before functional connectome reconstruction. We decided for `AROMA+GSR` as the denoising strategy as it provides [superior performance in noise correction](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5483393/).
-
-### Pipeline description
-* ICA-AROMA
-* Global signal regression
-* Functional connectome reconstruction
+* Voxel-based processing for voxel-based and deformation-based morphometry
+* Surface-based processing for surface-based morphometry
+* ROI-based processing for region-based morphometry
 
 ## Code
-https://github.com/csi-hamburg/hummel_processing/blob/main/pipelines/xcpengine/xcpengine.sh
+https://github.com/csi-hamburg/hummel_processing/blob/main/pipelines/cat12/cat12.sh
 
 ## Outputs
-Taken from [xcpengine documentation](https://fmriprep.org/en/stable/outputs.html).
-
-### func
+Based on [CAT12 documentation](http://www.neuro.uni-jena.de/cat12/CAT12-Manual.pdf) p. 61-62.
 
 | Name | Content |
 | - | - | 
-| xcpengine/*/fcon/atlas/ | |
-| *_network.txt | correlation matrix in vector form |
-| *.net | Pajek adjacency |
-| *_ts.1D | Nodal time series |
-| xcpengine/*_atlas/ | |
-| *.nii.gz | atlas in input BOLD space |
+| cat12/*/mri/ | |
+| mwp1T1.nii   | Modulated, warped (normalized), partial volume segmentation, gray matter |
+| mwp2T1.nii   | Modulated, warped (normalized), partial volume segmentation, white matter |
+| p0T1.nii   | partial volume label |
+| smwp1T1.nii | Smoothed, modulated, warped (normalized), partial volume segmentation, gray matter |
+| wj_T1.nii | |
+| wmT1.nii | warped, modulated, T1w |
+
+| cat12/surf/ | |
+| *.central.T1.gii | Left/right hemisphere coordinates and faces of the central surface
+| *.pbt.T1 | Left/right hemisphere
+| *.sphere.reg.T1.gii | Left/right hemisphere
+| *.sphere.T1.gii | Left/right hemisphere
+| *.thickness.T1 | Left/right hemisphere
+| s12.mesh.thickness.resampled_32k.T1.dat
+| s12.mesh.thickness.resampled_32k.T1.gii
+| s12.mesh.thickness.resampled.T1.dat
+| s12.mesh.thickness.resampled.T1.gii
+
+ 
+| rh.sphere.reg.T1.gii
+rh.pial.T1.gii     rh.white.T1.gii        | atlas in input BOLD space |
+rh.pbt.T1          rh.thickness.T1       
+rh.central.T1.gii  rh.sphere.T1.gii     
+
+
 
 
