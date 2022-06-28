@@ -45,11 +45,14 @@ If DWI was acquired "blip-up/blip-down" (= ap/pa) Phase Encoding POLARity techni
 ### Non-AP/PA acquired data
 In case B0s were acquired homogenously SyN SDC is used by providing the flags `--use-syn-sdc` and `--force-syn`
 
+## Inputs
+
+
 ## Outputs
 Taken from [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/preprocessing.html#preprocessed-data-qsiprep-derivatives).
 
 ### anat
-
+| Name | Content |
     *T1w_brainmask.nii.gz - Brain mask derived using ANTs’ antsBrainExtraction.sh.
     *T1w_class-CSF_probtissue.nii.gz
     *T1w_class-GM_probtissue.nii.gz
