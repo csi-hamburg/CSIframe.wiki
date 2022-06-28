@@ -52,8 +52,8 @@ Taken from [fmriprep documentation](https://fmriprep.org/en/stable/outputs.html)
 | *_AROMAnoiseICs.csv | AROMA ICs |
 | *_boldref.nii.gz | |
 | *_desc-brain_mask.nii.gz | |
-| *_desc-confounds_timeseries.json | Confounds json |
-| *_desc-confounds_timeseries.tsv | Confounds TSV |
+| *_desc-confounds_timeseries.json | Time series confounds json |
+| *_desc-confounds_timeseries.tsv | Time series confounds TSV |
 | *_desc-MELODIC_mixing.tsv | |
 | *_desc-preproc_bold.json | Preprocessed BOLD JSON sidecar | 
 | *_desc-preproc_bold.nii.gz | Preprocessed BOLD image | 
@@ -62,33 +62,16 @@ Taken from [fmriprep documentation](https://fmriprep.org/en/stable/outputs.html)
 | *_bold.func.gii | BOLD on surface as gifti |
 | *_bold.func.json | BOLD on surface JSON sidecar |
 | *_bold.dtseries.json | BOLD on surface as cifti JSON sidecar |
-| *_bold.dtseries.nii | BOLD on surface as cifti |
-
-
-
-| *_desc-smoothAROMAnonaggr_bold.nii.gz | |
-
-
-### func
-
-    Preprocessed BOLD for each output space (defaults to T1w MNI152NLin2009cAsym)
-
-
-    FreeSurfer segmentations in T1w space
-    *_space-T1w_desc-aparcaseg_dseg.nii.gz 
-    *_space-T1w_desc-aseg_dseg.nii.gz
-
-    CIFTI and Grayordinate files (CIFTI = container for both volumetric data for subcortical and surface data for cortical timeseries)
-    *_space-<space_label>_hemi-[LR]_bold.func.gii
-    *_bold.dtseries.nii
-    
-    Extracted confounding time series
-    *_desc-confounds_timeseries.tsv
-    *_desc-confounds_timeseries.json
-
-### Freesurfer     
-fsaverage/
-    fs_subject_directory/ (with mri/, surf/, stats/, ...)
+| *_bold.dtseries.nii | BOLD on surface as cifti (CIFTI = container for both volumetric data for subcortical and surface data for cortical timeseries) |
+| *_space-MNI152NLin6Asym_desc-_desc-smoothAROMAnonaggr_bold.json | Preprocessed BOLD after AROMA deconfounding in MNI JSON sidecar |
+| *_space-MNI152NLin6Asym_desc-_desc-smoothAROMAnonaggr_bold.nii.gz | Preprocessed BOLD after AROMA deconfounding in MNI JSON sidecar |
+| - | - |
+| **freesurfer/*/** |  |
+| label/ | label files |
+| mri/ | volumes |
+| scripts/ | log files |
+| stats/ | metric summary files |
+| surf/ | surface files |
 
 ## Addressing dataset idiosyncrasies
 We recommend to fit the pipeline to the individual dataset in terms of susceptibility distortion correction (SDC). 
