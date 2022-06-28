@@ -21,67 +21,60 @@ Preprocessing of resting state fMRI data leverages [fMRIprep](https://fmriprep.o
 * Confounds estimation
 * ICA-AROMA denoising
 
-## Applied command
-```
-   singularity run --cleanenv --userns -B $PROJ_DIR -B $TMP_DIR:/tmp -B $TMP_IN:/tmp_in -B $TMP_OUT:/tmp_out \
-   $ENV_DIR/fmriprep-21.0.0rc1 \
-   /tmp_in /tmp_out participant \
-   -w /tmp \
-   --participant-label $1 \
-   --output-spaces $OUTPUT_SPACES \
-   --nthreads $SLURM_CPUS_PER_TASK \
-   --omp-nthreads $OMP_NTHREADS \
-   --mem-mb $MEM_MB \
-   --stop-on-first-crash \
-   --ignore t2w \
-   --fs-subjects-dir /tmp_out/freesurfer \
-   --use-aroma \
-   --cifti-output 91k \
-   --random-seed 12345 \
-   --use-syn-sdc \
-   --force-syn \
-   --notrack \
-   --skip_bids_validation \
-   --fs-license-file envs/freesurfer_license.txt
-```
-
-## Addressing dataset idiosyncrasies
-We recommend to fit the pipeline to the individual dataset in terms of susceptibility distortion correction (SDC). 
-### Fieldmap acquisition
-If Fieldmap has been acquired fieldmap-based SDC plus SyN-SDC is performed.
-### Fieldmap-less acquisition
-In case of a fieldmap-less acquisition only SyN SDC is used by providing the flags `--use-syn-sdc` and `--force-syn`
+## Code
+https://github.com/csi-hamburg/hummel_processing/blob/main/pipelines/fmriprep/fmriprep.sh
 
 ## Outputs
 Taken from [fmriprep documentation](https://fmriprep.org/en/stable/outputs.html).
 
-### anat
-    *T1w_brainmask.nii.gz - Brain mask derived using ANTs’ antsBrainExtraction.sh.
-    *T1w_class-CSF_probtissue.nii.gz
-    *T1w_class-GM_probtissue.nii.gz
-    *T1w_class-WM_probtissue.nii.gz tissue-probability maps.
-    *T1w_dtissue.nii.gz Tissue class map derived using FAST.
-    *T1w_preproc.nii.gz Bias field corrected T1w file, using ANTS’ N4BiasFieldCorrection
-    *T1w_space-MNI152NLin2009cAsym_brainmask.nii.gz Same as _brainmask above, but in MNI space.
-    *T1w_space-MNI152NLin2009cAsym_class-CSF_probtissue.nii.gz
-    *T1w_space-MNI152NLin2009cAsym_class-GM_probtissue.nii.gz
-    *T1w_space-MNI152NLin2009cAsym_class-WM_probtissue.nii.gz Probability tissue maps, transformed into MNI space
-    *T1w_space-MNI152NLin2009cAsym_dtissue.nii.gz Same as _dtissue above, but in MNI space
-    *T1w_space-MNI152NLin2009cAsym_preproc.nii.gz Same as _preproc above, but in MNI space
-    *_from-MNI152NLin2009cAsym_to-T1w_mode-image_xfm.h5 Composite (warp and affine) transform to map from MNI to T1 space
-    *_from-T1w_to-MNI152NLin2009cAsym_mode-image_xfm.h5 Composite (warp and affine) transform to transform T1w into MNI space
+| Name | Content |
+| - | - |
+| **fmriprep/*/anat/** | Default output spaces include fsnative, fsaverage, fsaverage5, MNI152NLin6Asym, MNI152NLin2009cAsym, T1w, func |
+| *_desc-aparcaseg_dseg.nii.gz | |
+| *_desc-aseg_dseg.nii.gz | |
+| *_desc_brain_mask.json | Brain mask JSON sidecar |
+| *_desc_brain_mask.nii.gz | Brain mask derived using ANTs’ antsBrainExtraction.sh |
+| *_desc-preproc_T1w.json | Bias field corrected T1w JSON sidecar |
+| *_desc-preproc_T1w.nii.gz | Bias field corrected T1w, using ANTS’ N4BiasFieldCorrection |
+| *_dseg.nii.gz | Tissue class map derived using FAST in MNI |
+| *_from-fsnative_to-T1w_mode-image_xfm.txt |  |
+| *_from-MNI152NLin2009cAsym_to-T1w_mode-image_xfm.h5 | Composite (warp and affine) transform to map from MNI to T1 space |
+| *_from-T1w_to-MNI152NLin2009cAsym_mode-image_xfm.h5 | Composite (warp and affine) transform to transform T1w into MNI space |
+| *_hemi-L_inflated.surf.gii | left hemisphere inflated surface as gifti |
+| *_midthickness.surf.gii | L/R hemisphere thickness as gifti |
+| *_pial.surf.gii | L/R hemisphere pial surface as gifti |
+| *_smoothwm.surf.gii | |
+| *_label-CSF_probtissue.nii.gz | Tissue probability map CSF |
+| *_label-GM_probtissue.nii.gz | Tissue probability map GM |
+| *_label-WM_probtissue.nii.gz | Tissue probability map WM |
+| - | - |
+| **fmriprep/*/func/** | Default output spaces include fsnative, fsaverage, fsaverage5, MNI152NLin6Asym, MNI152NLin2009cAsym, T1w, func |
+| *_AROMAnoiseICs.csv | AROMA ICs |
+| *_boldref.nii.gz | |
+| *_desc-brain_mask.nii.gz | |
+| *_desc-confounds_timeseries.json | Confounds json |
+| *_desc-confounds_timeseries.tsv | Confounds TSV |
+| *_desc-MELODIC_mixing.tsv | |
 
-### freesurfer
-    fsaverage/
-    fs_subject_directory/ (with mri/, surf/, stats/, ...)
+| *_desc-preproc_bold.json | Preprocessed BOLD JSON sidecar | 
+| *_desc-preproc_bold.nii.gz | Preprocessed BOLD image | 
+| *_from-scanner_to-T1w_mode-image_xfm.txt | |
+| *_from-T1w_to-scanner_mode-image_xfm.txt | |
+
+| *_bold.func.gii | BOLD on surface as gifti |
+| *_bold.func.json | BOLD on surface JSON sidecar |
+| *_bold.dtseries.json | BOLD on surface as cifti JSON sidecar |
+| *_bold.dtseries.nii | BOLD on surface as cifti |
+
+
+
+| *_desc-smoothAROMAnonaggr_bold.nii.gz | |
+
 
 ### func
 
     Preprocessed BOLD for each output space (defaults to T1w MNI152NLin2009cAsym)
-    *_boldref.nii.gz 
-    *_desc-brain_mask.nii.gz
-    *_desc-preproc_bold.nii.gz 
-    *_desc-smoothAROMAnonaggr_bold.nii.gz
+
 
     FreeSurfer segmentations in T1w space
     *_space-T1w_desc-aparcaseg_dseg.nii.gz 
@@ -95,3 +88,13 @@ Taken from [fmriprep documentation](https://fmriprep.org/en/stable/outputs.html)
     *_desc-confounds_timeseries.tsv
     *_desc-confounds_timeseries.json
 
+### Freesurfer     
+fsaverage/
+    fs_subject_directory/ (with mri/, surf/, stats/, ...)
+
+## Addressing dataset idiosyncrasies
+We recommend to fit the pipeline to the individual dataset in terms of susceptibility distortion correction (SDC). 
+### Fieldmap acquisition
+If Fieldmap has been acquired fieldmap-based SDC is performed.
+### Fieldmap-less acquisition
+In case of a fieldmap-less acquisition waive SDC
