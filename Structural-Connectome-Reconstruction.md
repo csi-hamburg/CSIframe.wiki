@@ -1,7 +1,6 @@
 Reconstruction of structural connectomes is based on [QSIprep](https://qsiprep.readthedocs.io/en/latest/index.html)'s [QSIrecon](https://qsiprep.readthedocs.io/en/latest/reconstruction.html) workflows which operate on a DWI preprocessed by previous QSIprep routines.
 
 
-
 ## Pipeline description
 * Response function estimation
 * Fiber orientation distribution (FOD) reconstruction with constrained spherical deconvolution (CSD)
@@ -10,40 +9,16 @@ Reconstruction of structural connectomes is based on [QSIprep](https://qsiprep.r
 * Spherical-deconvolution-informed filtering of tractogram (SIFT2)
 * Connectome reconstruction with multiple atlases (schaefer, brainnetome, aicha, gordon, aal, power)
 
-## Applied command
+## Usage note
 
-To have QSIprep perform a QSIrecon workflow directly upon preprocessing the flags `--recon_input <path to qsiprep output>` and `--recon-spec <reconstruction workflow name>` have to be added to the command call.
+To have QSIprep perform a QSIrecon workflow directly upon preprocessing the flags `--recon_input <path to qsiprep output>` and `--recon-spec <reconstruction workflow name>` have to be added to the command call. 
+If you want to perform QSIrecon only, provide the flag `--recon-only` in addition. Requirement for that is prerun preprocessing with QSIprep.
 
-```
-singularity run --cleanenv --userns -B $PROJ_DIR -B $TMP_DIR/:/tmp \
-   $ENV_DIR/qsiprep-0.14.2 \
-   data/raw_bids data participant \
-   -w /tmp \
-   --participant-label $1 \
-   --nthreads $SLURM_CPUS_PER_TASK \
-   --skip-bids-validation \
-   --bids-database-dir data/raw_bids/code/pybids_db \
-   --use-syn-sdc \
-   --force-syn \
-   --output-space T1w \
-   --nthreads $SLURM_CPUS_PER_TASK \
-   --omp-nthreads $OMP_NTHREADS \
-   --mem_mb $MEM_MB \
-   --denoise-method dwidenoise \
-   --unringing-method mrdegibbs \
-   --skull-strip-template OASIS \
-   --stop-on-first-crash \
-   --output-resolution $OUTPUT_RESOLUTION \
-   --fs-license-file envs/freesurfer_license.txt \
-   --recon_input data/qsiprep/$1 --recon_spec $RECON_PIPELINE"
-```
 
-## Address dataset idiosyncrasies
-Based on the diffusion imaging acquisition scheme two reconstruction workflows are used / recommended. 
-### Single-shell data
-In case of single-shell DWI data `mrtrix_singleshell_ss3t` which derives fibre orientation distributions via single-shell three tissue constrained spherical deconvolution (SS3T-CSD) leveraging [MRTrix3Tissue](https://3Tissue.github.io). (`--recon-spec mrtrix_multishell_msmt`)
-### Multi-shell data
-In case of multi-shell data multi-shell multi-tissue constrained spherical deconvolution is applied. (`--recon-spec mrtrix_multishell_msmt`)
+## Code
+
+https://github.com/csi-hamburg/hummel_processing/blob/main/pipelines/qsiprep/qsiprep.sh
+
 
 ## Outputs
 
@@ -64,5 +39,11 @@ In case of multi-shell data multi-shell multi-tissue constrained spherical decon
 *dhollanderconnectome.mat mat-file with connectomes of all atlases
 ```
 
+## Address dataset idiosyncrasies
+Based on the diffusion imaging acquisition scheme two reconstruction workflows are used / recommended. 
+### Single-shell data
+In case of single-shell DWI data `mrtrix_singleshell_ss3t` which derives fibre orientation distributions via single-shell three tissue constrained spherical deconvolution (SS3T-CSD) leveraging [MRTrix3Tissue](https://3Tissue.github.io). (`--recon-spec mrtrix_multishell_msmt`)
+### Multi-shell data
+In case of multi-shell data multi-shell multi-tissue constrained spherical deconvolution is applied. (`--recon-spec mrtrix_multishell_msmt`)
 
  
