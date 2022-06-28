@@ -65,7 +65,7 @@ Based on the [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/pr
 
 | Name | Content |
 | - | - |
-| **qsiprep/anat/** | |
+| **qsiprep/anat/** | Volumetric output spaces include T1w (ACPC-aligned, default) and MNI152NLin2009cAsym. |
 | *T1w_brainmask.nii.gz | Brain mask derived using ANTs’ antsBrainExtraction.sh |
 | *T1w_class-CSF_probtissue.nii.gz | Tissue probability map CSF |
 | *T1w_class-GM_probtissue.nii.gz | Tissue probability map GM |
@@ -81,7 +81,7 @@ Based on the [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/pr
 | *T1w_space-MNI152NLin2009cAsym_target-T1w_warp.h5 | Composite (warp and affine) transform to map from MNI to T1 space |
 | *T1w_target-MNI152NLin2009cAsym_warp.h5 | Composite (warp and affine) transform to transform T1w into MNI space |
 | - | - |
-| **qsiprep/*/dwi/** | Volumetric output spaces include T1w (default) and MNI152NLin2009cAsym. |
+| **qsiprep/*/dwi/** | Volumetric output spaces include T1w (ACPC-aligned, default) and MNI152NLin2009cAsym. |
 | *_confounds.tsv | A tab-separated value file with one column per calculated confound and one row per timepoint/volume |
 | *_desc-ImageQC_dwi.csv | Summary QC measures |
 | *_desc-SliceQC_dwi.json | Slice QC |
