@@ -17,7 +17,7 @@ Based on [CAT12 documentation](http://www.neuro.uni-jena.de/cat12/CAT12-Manual.p
 | mwp1T1.nii   | Modulated, warped (normalized), partial volume segmentation, gray matter |
 | mwp2T1.nii   | Modulated, warped (normalized), partial volume segmentation, white matter |
 | p0T1.nii   | partial volume label |
-| smwp1T1.nii | Smoothed, modulated, warped (normalized), partial volume segmentation, gray matter |
+| smwp1T1.nii | Smoothed 6mm, modulated, warped (normalized), partial volume segmentation, gray matter |
 | wj_T1.nii | |
 | wmT1.nii | warped, modulated, T1w |
 
