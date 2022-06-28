@@ -46,10 +46,17 @@ If DWI was acquired "blip-up/blip-down" (= ap/pa) Phase Encoding POLARity techni
 In case B0s were acquired homogenously SyN SDC is used by providing the flags `--use-syn-sdc` and `--force-syn`
 
 ## Inputs
+| Name | Content |
+| - | - |
+| in raw_bids/dwi/ | |
+| *acq-AP_dwi.nii.gz | DWI |
+| *acq-AP_dwi.json  | JSON sidecar |
+| acq-AP_dwi.bvec  | bvecs |
+| *acq-AP_dwi.bval  | bvals |
 
 
 ## Outputs
-Taken from [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/preprocessing.html#preprocessed-data-qsiprep-derivatives).
+Based on the [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/preprocessing.html#preprocessed-data-qsiprep-derivatives).
 
 ### anat
 | Name | Content |
