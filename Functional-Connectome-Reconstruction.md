@@ -1,12 +1,11 @@
-Reconstruction of functional connectomes from rsfMRI data is achieved by utilising the `fc` module of [xcpEngine](https://xcpengine.readthedocs.io/).
+Morphometric analysis based on T1w with the [Computational Anatomy Toolbox](http://www.neuro.uni-jena.de/cat12-html/cat.html).
 
 ## Pipeline description
-The functional stream of xcpEngine operates on fMRIprep outputs (`*_space-MNI152NLin2009cAsym_desc-preproc_bold.nii.gz`) to perform denoising before functional connectome reconstruction. We decided for `AROMA+GSR` as the denoising strategy as it provides [superior performance in noise correction](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5483393/).
-
-### Pipeline description
 * ICA-AROMA
 * Global signal regression
 * Functional connectome reconstruction
+
+The functional stream of xcpEngine operates on fMRIprep outputs (`*_space-MNI152NLin2009cAsym_desc-preproc_bold.nii.gz`) to perform denoising before functional connectome reconstruction. We decided for `AROMA+GSR` as the denoising strategy as it provides [superior performance in noise correction](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5483393/).
 
 ## Code
 https://github.com/csi-hamburg/hummel_processing/blob/main/pipelines/xcpengine/xcpengine.sh
