@@ -53,7 +53,9 @@ Taken from [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/prep
 
 ### anat
 | Name | Content |
-    *T1w_brainmask.nii.gz - Brain mask derived using ANTs’ antsBrainExtraction.sh.
+| - | - |
+| *T1w_brainmask.nii.gz | Brain mask derived using ANTs’ antsBrainExtraction.sh |
+
     *T1w_class-CSF_probtissue.nii.gz
     *T1w_class-GM_probtissue.nii.gz
     *T1w_class-WM_probtissue.nii.gz tissue-probability maps.
