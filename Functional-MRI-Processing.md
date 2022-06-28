@@ -17,7 +17,7 @@ Preprocessing of resting state fMRI data leverages [fMRIprep](https://fmriprep.o
 * EPI to T1w registration
 * Spatial normalization to standard spaces
 * EPI to FreeSurfer surfaces
-* CIFTI-output creation (`fsaverage`, HCP's `fsLR`)
+* CIFTI-output creation (HCP's `fsLR`)
 * Confounds estimation
 * ICA-AROMA denoising
 
