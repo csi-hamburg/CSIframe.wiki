@@ -18,11 +18,11 @@ Taken from [xcpengine documentation](https://fmriprep.org/en/stable/outputs.html
 
 | Name | Content |
 | - | - | 
-| xcpengine/*/fcon/<atlas>/ | |
+| xcpengine/*/fcon/atlas/ | |
 | *_network.txt | correlation matrix in vector form |
 | *.net | Pajek adjacency |
 | *_ts.1D | Nodal time series |
-| xcpengine/*_<atlas>/ | |
+| xcpengine/*_atlas/ | |
 | *.nii.gz | atlas in input BOLD space |
 
 
