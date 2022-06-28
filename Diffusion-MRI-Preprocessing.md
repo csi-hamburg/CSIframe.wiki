@@ -14,36 +14,9 @@ Preprocessing of MR diffusion imaging data leverages QSIprep - a preconfigured p
 * Head-motion and eddy current correction 
 * Susceptibility distortion correction
 
-## Applied command
-```
-singularity run --cleanenv --userns -B $PROJ_DIR -B $TMP_DIR/:/tmp \
-   $ENV_DIR/qsiprep-0.14.2 \
-   data/raw_bids data participant \
-   -w /tmp \
-   --participant-label $1 \
-   --skip-bids-validation \
-   --bids-database-dir data/raw_bids/code/pybids_db \
-   --use-syn-sdc \
-   --force-syn \
-   --output-space T1w template \
-   --template MNI152NLin2009cAsym \
-   --nthreads $SLURM_CPUS_PER_TASK \
-   --omp-nthreads $OMP_NTHREADS \
-   --mem_mb $MEM_MB \
-   --denoise-method dwidenoise \
-   --unringing-method mrdegibbs \
-   --skull-strip-template OASIS \
-   --stop-on-first-crash \
-   --output-resolution $OUTPUT_RESOLUTION \
-   --fs-license-file envs/freesurfer_license.txt
-```
+## Code
 
-## Addressing dataset idiosyncrasies
-We recommend to fit the pipeline to the individual dataset in terms of susceptibility distortion correction (SDC). 
-### AP/PA acquired data
-If DWI was acquired "blip-up/blip-down" (= ap/pa) Phase Encoding POLARity techniques (PEPOLAR, TOPUP) is the SDC method of choice. QSIprep recognizes existence of "blip-up/blip-down" acquired B0 zeroes and defaults to PEPOLAR without specificying it during the command call. 
-### Non-AP/PA acquired data
-In case B0s were acquired homogenously SyN SDC is used by providing the flags `--use-syn-sdc` and `--force-syn`
+https://github.com/csi-hamburg/hummel_processing/blob/main/pipelines/qsiprep/qsiprep.sh
 
 ## Inputs
 | Name | Content |
@@ -87,3 +60,9 @@ Based on the [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/pr
 | *_cnr.nii.gz | Each voxel contains a contrast-to-noise model defined as the variance of the signal model divided by the variance of the error of the signal model |
 | *_dwiref.nii.gz | The b0 template |
 
+## Addressing dataset idiosyncrasies
+We recommend to fit the pipeline to the individual dataset in terms of susceptibility distortion correction (SDC). 
+### AP/PA acquired data
+If DWI was acquired "blip-up/blip-down" (= ap/pa) Phase Encoding POLARity techniques (PEPOLAR, TOPUP) is the SDC method of choice. QSIprep recognizes existence of "blip-up/blip-down" acquired B0 zeroes and defaults to PEPOLAR without specificying it during the command call. 
+### Non-AP/PA acquired data
+In case B0s were acquired homogenously SyN SDC is used by providing the flags `--use-syn-sdc` and `--force-syn`
