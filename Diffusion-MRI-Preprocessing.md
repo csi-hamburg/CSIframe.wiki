@@ -41,11 +41,11 @@ Based on the [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/pr
 | *_desc-brain_mask.nii.gz | Brain mask derived using ANTs’ antsBrainExtraction.sh |
 | *_desc-preproc_T1w.nii.gz | Bias field corrected T1w file, using ANTS’ N4BiasFieldCorrection |
 | *_dseg.nii.gz | Tissue class map derived using FAST in MNI |
+| *_from-MNI152NLin2009cAsym_to-T1w_mode-image_xfm.h5 | Composite (warp and affine) transform to map from MNI to T1 space |
+| *_from-T1w_to-MNI152NLin2009cAsym_mode-image_xfm.h5 | Composite (warp and affine) transform to transform T1w into MNI space |
 | *_label-CSF_probtissue.nii.gz | Tissue probability map CSF |
 | *_label-GM_probtissue.nii.gz | Tissue probability map GM |
 | *_label-WM_probtissue.nii.gz | Tissue probability map WM |
-| *T1w_space-MNI152NLin2009cAsym_target-T1w_warp.h5 | Composite (warp and affine) transform to map from MNI to T1 space |
-| *T1w_target-MNI152NLin2009cAsym_warp.h5 | Composite (warp and affine) transform to transform T1w into MNI space |
 | - | - |
 | **qsiprep/*/dwi/** | Default volumetric output spaces include ACPC-aligned and MNI152NLin2009cAsym |
 | *_confounds.tsv | A tab-separated value file with one column per calculated confound and one row per timepoint/volume |
