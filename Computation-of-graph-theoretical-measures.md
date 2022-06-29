@@ -22,10 +22,10 @@ Computation of global graph measures harnessing [Brain Connectivity Toolbox](htt
 
 ## Pipeline specific dependencies
 ### Pipelines which need to be run first
-For structural connectome measures
+#### For structural connectome measures
 * [bidsify](https://github.com/csi-hamburg/CSIframe/wiki/Bidsification)
 * [qsiprep](https://github.com/csi-hamburg/CSIframe/wiki/Diffusion-MRI-Preprocessing) (including the [QSIrecon](https://github.com/csi-hamburg/CSIframe/wiki/Structural-Connectome-Reconstruction) workflow)
-For functional connectome measures
+#### For functional connectome measures
 * [bidsify](https://github.com/csi-hamburg/CSIframe/wiki/Bidsification)
 * [fmriprep](https://github.com/csi-hamburg/CSIframe/wiki/Functional-MRI-Preprocessing)
 * [xcpengine](https://github.com/csi-hamburg/CSIframe/wiki/Functional-Connectome-Reconstruction)
