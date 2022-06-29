@@ -20,14 +20,15 @@ Based on [CAT12 documentation](http://www.neuro.uni-jena.de/cat12/CAT12-Manual.p
 
 | Name | Content |
 | - | - | 
-| cat12/*/mri/ | |
+| **cat12/*/mri/** | |
 | mwp1T1.nii   | Modulated, warped (normalized), partial volume segmentation, gray matter |
 | mwp2T1.nii   | Modulated, warped (normalized), partial volume segmentation, white matter |
 | p0T1.nii   | partial volume label |
 | smwp1T1.nii | Smoothed 6mm, modulated, warped (normalized), partial volume segmentation, gray matter |
 | wj_T1.nii | |
 | wmT1.nii | warped, modulated, T1w |
-| cat12/surf/ | |
+| - | - |
+| **cat12/surf/** | |
 | *.central.T1.gii | Left/right hemisphere coordinates and faces of the central surface |
 | *.pbt.T1 | Left/right hemisphere distance measure for internal mapping |
 | *.sphere.reg.T1.gii | Left/right hemisphere coordinates and faces of the sphere after spherical registration |
