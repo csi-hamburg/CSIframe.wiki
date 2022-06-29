@@ -7,6 +7,13 @@ Reconstruction of functional connectomes from rsfMRI data is achieved by utilisi
 
 The functional stream of xcpEngine operates on fMRIprep outputs (`*_space-MNI152NLin2009cAsym_desc-preproc_bold.nii.gz`) to perform denoising before functional connectome reconstruction. We decided for `AROMA+GSR` as the denoising strategy as it provides [superior performance in noise correction](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5483393/).
 
+## Pipeline specific dependencies
+### Pipelines which need to be run first
+* bidsify
+* fmriprep
+### Containers
+* xcpengine
+
 ## Code
 https://github.com/csi-hamburg/hummel_processing/blob/main/pipelines/xcpengine/xcpengine.sh
 
