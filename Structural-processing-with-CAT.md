@@ -9,7 +9,7 @@ Morphometric analysis based on T1w employing the [Computational Anatomy Toolbox]
 ### Pipelines which need to be run first
 * [bidsify](https://github.com/csi-hamburg/CSIframe/wiki/Bidsification)
 ### Containers
-* cat12
+* cat12_standalone
 * mrtrix3
 
 ## Code
