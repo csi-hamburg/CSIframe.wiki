@@ -14,9 +14,26 @@ Preprocessing of MR diffusion imaging data leverages QSIprep - a preconfigured p
 * Head-motion and eddy current correction 
 * Susceptibility distortion correction
 
+Pipeline specific dependencies
+Pipelines which need to be run first
+
+    DICOM import with dataset_helper.sh
+    definition of heuristic file
+    definition of metadataextra file (for ASL only)
+
+Containers / code
+
+    heudiconv
+    pydeface
+    csi-miniconda (python)
+    fsl
+    edit_aslbids.py
+    handle_scanstsvfile.py
+
+
 ## Code
 
-https://github.com/csi-hamburg/hummel_processing/blob/main/pipelines/qsiprep/qsiprep.sh
+https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/qsiprep/qsiprep.sh
 
 ## Inputs
 | Name | Content |
