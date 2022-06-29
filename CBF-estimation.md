@@ -65,12 +65,12 @@ Based on the [ASLprep documentation](https://aslprep.readthedocs.io/en/latest/ou
 | *_desc-bat_cbf.nii.gz | Bolus arrival time (in seconds) [BASIL] |
 | *_desc-pvc_cbf.nii.gz | Partial volume corrected CBF (BASIL) |
 | - | - |
-| *_desc_schaefer200x17_\* | Mean CBF by Schaefer200x17 parcellation |
-| *_desc_schaefer200x7_\* | Mean CBF by Schaefer200x7 parcellation |
-| *_desc_schaefer400x17_\* | Mean CBF by Schaefer400x17 parcellation |
-| *_desc_schaefer400x7_\* | Mean CBF by Schaefer400x7 parcellation |
-| *_desc_schaefer200x17_\* | Mean CBF by Schaefer200x17 parcellation |
-| *_desc_HarvardOXford_\* | Mean CBF by HarvardOxford parcellation |
+| *\_desc_schaefer200x17_\* | Mean CBF by Schaefer200x17 parcellation |
+| *\_desc_schaefer200x7_\* | Mean CBF by Schaefer200x7 parcellation |
+| *\_desc_schaefer400x17_\* | Mean CBF by Schaefer400x17 parcellation |
+| *\_desc_schaefer400x7_\* | Mean CBF by Schaefer400x7 parcellation |
+| *\_desc_schaefer200x17_\* | Mean CBF by Schaefer200x17 parcellation |
+| *\_desc_HarvardOXford_\* | Mean CBF by HarvardOxford parcellation |
 
 
 ## Addressing dataset idiosyncrasies
