@@ -10,7 +10,7 @@ The functional stream of xcpEngine operates on fMRIprep outputs (`*_space-MNI152
 ## Pipeline specific dependencies
 ### Pipelines which need to be run first
 * bidsify
-* fmriprep
+* [fmriprep] (https://github.com/csi-hamburg/CSIframe/wiki/Functional-MRI-Preprocessing)
 ### Containers
 * xcpengine
 
