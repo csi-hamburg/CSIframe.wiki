@@ -1,6 +1,7 @@
 Welcome to the hummel_processing wiki!
 
 # Table of contents
+  * [Bidsification]https://github.com/csi-hamburg/CSIframe/wiki/Bidsification-of-raw-DICOMS
   * Diffusion MRI processing
      * [DWI Preprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/Diffusion-MRI-Preprocessing)
      * [Structural Connectome Reconstruction](https://github.com/csi-hamburg/hummel_processing/wiki/Structural-Connectome-Reconstruction)
@@ -12,9 +13,8 @@ Welcome to the hummel_processing wiki!
      * [Step 2: WMH segmentation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-2)
      * [Step 3: WMH Segmentation: Postprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-3:-Postprocessing)
   * ASL MRI processing
-     * [ASL Bidsification](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-1:-Preparation)
-     * [Preprocessing and CBF estimation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-2)
-
+     * [Preprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-2)
+     * [CBF Estimation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-2)
 
 
 * notiz carola: changes to LOCATE scripts in LOCATE_testing.m, LOCATE_training.m + copying_image_geometry.m
