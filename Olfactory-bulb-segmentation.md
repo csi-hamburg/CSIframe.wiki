@@ -18,8 +18,6 @@ https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/obseg/obseg.sh
 
 
 ## Outputs
-
-```
 | Name | Content |
 | - | - | 
 | **obseg/*/mri** | |
