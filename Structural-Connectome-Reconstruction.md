@@ -24,7 +24,6 @@ https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/qsiprep/qsiprep.sh
 
 ## Outputs
 
-```
 | Name | Content |
 | - | - | 
 | qsirecon/*/ | |
@@ -42,7 +41,6 @@ https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/qsiprep/qsiprep.sh
 | *wmFODmtnormed_ss3tcsd.mif.gz | normalized wmFODs |
 | *wmFOD_ss3tcsd.txt | wmFODs |
 | *dhollanderconnectome.mat | mat-file with connectomes of all atlases |
-```
 
 ## Usage note
 
