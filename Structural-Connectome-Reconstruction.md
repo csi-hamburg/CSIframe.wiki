@@ -9,11 +9,17 @@ Reconstruction of structural connectomes is based on [QSIprep](https://qsiprep.r
 * Spherical-deconvolution-informed filtering of tractogram (SIFT2)
 * Connectome reconstruction with multiple atlases (schaefer, brainnetome, aicha, gordon, aal, power)
 
+## Pipeline specific dependencies
+### Pipelines which need to be run first
+* bidsify
+* qsiprep (given you only perform the QSIrecon workflow)
+### Containers
+* qsiprep
+
 ## Usage note
 
 To have QSIprep perform a QSIrecon workflow directly upon preprocessing the flags `--recon_input <path to qsiprep output>` and `--recon-spec <reconstruction workflow name>` have to be added to the command call. 
-If you want to perform QSIrecon only, provide the flag `--recon-only` in addition. Requirement for that is prerun preprocessing with QSIprep.
-
+If you want to perform QSIrecon only, provide the flag `--recon-only` in addition. Requirement for that is prerun preprocessing with QSIprep. You will be asked for corresponding input while submitting.
 
 ## Code
 
