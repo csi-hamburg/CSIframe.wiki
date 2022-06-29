@@ -11,6 +11,9 @@ Welcome to the hummel_processing wiki!
      * [Step 1: WMH Segmentation: Preparation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-1:-Preparation)
      * [Step 2: WMH segmentation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-2)
      * [Step 3: WMH Segmentation: Postprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-3:-Postprocessing)
+  * ASL MRI processing
+     * [Bidsification](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-1:-Preparation)
+     * [Preprocessing and CBF estimation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-2)
 
 
 
