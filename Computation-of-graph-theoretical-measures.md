@@ -2,14 +2,14 @@ Computation of global graph measures harnessing [Brain Connectivity Toolbox](htt
 
 ## Pipeline description
 * Computation global graph measures
-Connectivity
-Normalized global efficiency
-Normalized clustering coefficient
-Small word propensity
-Network density
-Median weighted degree
-Median average controllability
-Median modal controllability
+* Connectivity
+* Normalized global efficiency
+* Normalized clustering coefficient
+* Small word propensity
+* Network density
+* Median weighted degree
+  * Median average controllability
+  * Median modal controllability
 * Computation of measures per intrinsic functional (Yeo) network
 Avg. intra-network connectivity
 Avg. feeder connectivity
