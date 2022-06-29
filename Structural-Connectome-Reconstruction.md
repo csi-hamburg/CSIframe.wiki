@@ -11,8 +11,8 @@ Reconstruction of structural connectomes is based on [QSIprep](https://qsiprep.r
 
 ## Pipeline specific dependencies
 ### Pipelines which need to be run first
-* bidsify
-* qsiprep (given you only perform the QSIrecon workflow)
+* [bidsify](https://github.com/csi-hamburg/CSIframe/wiki/Bidsification)
+* [qsiprep](https://github.com/csi-hamburg/CSIframe/wiki/Diffusion-MRI-Preprocessing) (given you only perform the QSIrecon workflow)
 ### Containers
 * qsiprep
 
