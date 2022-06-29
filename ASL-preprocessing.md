@@ -57,7 +57,6 @@ Based on the [ASLprep documentation](https://aslprep.readthedocs.io/en/latest/ou
 | - | - |
 | **qsiprep/*/perf/** | Volumetric output spaces include asl, T1w and MNI152NLin2009cAsym |
 | *_confounds_regressors.tsv | A tab-separated value file with one column per calculated confound and one row per timepoint/volume |
-| *_quality_control_cbf.csv | Summary QC measures |
 | *_aslref.nii.gz | ASL reference image |
 | *_desc-brain_mask.nii.gz | Brain mask of ASL reference image |
 | *_desc-preproc_asl.nii.gz | Preprocessed ASL time series |
