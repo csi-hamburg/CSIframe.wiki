@@ -27,7 +27,6 @@ Based on [CAT12 documentation](http://www.neuro.uni-jena.de/cat12/CAT12-Manual.p
 | smwp1T1.nii | Smoothed 6mm, modulated, warped (normalized), partial volume segmentation, gray matter |
 | wj_T1.nii | |
 | wmT1.nii | warped, modulated, T1w |
-
 | cat12/surf/ | |
 | *.central.T1.gii | Left/right hemisphere coordinates and faces of the central surface |
 | *.pbt.T1 | Left/right hemisphere distance measure for internal mapping |
@@ -38,13 +37,3 @@ Based on [CAT12 documentation](http://www.neuro.uni-jena.de/cat12/CAT12-Manual.p
 | s12.mesh.thickness.resampled_32k.T1.gii | Thickness of surfaces in fsLR/HCP/32k space |
 | s12.mesh.thickness.resampled.T1.dat | Thickness of surfaces in fsaverage/FreeSurfer/164k space |
 | s12.mesh.thickness.resampled.T1.gii | Thickness of surfaces in fsaverage/FreeSurfer/164k space |
-
- 
-| rh.sphere.reg.T1.gii
-rh.pial.T1.gii     rh.white.T1.gii        | atlas in input BOLD space |
-rh.pbt.T1          rh.thickness.T1       
-rh.central.T1.gii  rh.sphere.T1.gii     
-
-
-
-
