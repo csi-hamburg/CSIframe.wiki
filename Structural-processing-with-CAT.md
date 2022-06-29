@@ -29,15 +29,15 @@ Based on [CAT12 documentation](http://www.neuro.uni-jena.de/cat12/CAT12-Manual.p
 | wmT1.nii | warped, modulated, T1w |
 
 | cat12/surf/ | |
-| *.central.T1.gii | Left/right hemisphere coordinates and faces of the central surface
-| *.pbt.T1 | Left/right hemisphere
-| *.sphere.reg.T1.gii | Left/right hemisphere
-| *.sphere.T1.gii | Left/right hemisphere
-| *.thickness.T1 | Left/right hemisphere
-| s12.mesh.thickness.resampled_32k.T1.dat
-| s12.mesh.thickness.resampled_32k.T1.gii
-| s12.mesh.thickness.resampled.T1.dat
-| s12.mesh.thickness.resampled.T1.gii
+| *.central.T1.gii | Left/right hemisphere coordinates and faces of the central surface |
+| *.pbt.T1 | Left/right hemisphere distance measure for internal mapping |
+| *.sphere.reg.T1.gii | Left/right hemisphere coordinates and faces of the sphere after spherical registration |
+| *.sphere.T1.gii | Left/right hemisphere coordinates and faces of the spherical projection of the central surface |
+| *.thickness.T1 | Left/right hemisphere thickness values of the surface |
+| s12.mesh.thickness.resampled_32k.T1.dat | Thickness of surfaces in fsLR/HCP/32k space |
+| s12.mesh.thickness.resampled_32k.T1.gii | Thickness of surfaces in fsLR/HCP/32k space |
+| s12.mesh.thickness.resampled.T1.dat | Thickness of surfaces in fsaverage/FreeSurfer/164k space |
+| s12.mesh.thickness.resampled.T1.gii | Thickness of surfaces in fsaverage/FreeSurfer/164k space |
 
  
 | rh.sphere.reg.T1.gii
