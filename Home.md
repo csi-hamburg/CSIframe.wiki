@@ -1,4 +1,4 @@
-Welcome to the hummel_processing wiki!
+Welcome to the CSIframe wiki!
 
 # Table of contents
 ## Data preparation
