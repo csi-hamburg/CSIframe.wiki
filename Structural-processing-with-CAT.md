@@ -5,6 +5,13 @@ Morphometric analysis based on T1w employing the [Computational Anatomy Toolbox]
 * Surface-based processing for surface-based morphometry
 * ROI-based processing for region-based morphometry
 
+## Pipeline specific dependencies
+### Pipelines which need to be run first
+* [bidsify](https://github.com/csi-hamburg/CSIframe/wiki/Bidsification)
+### Containers
+* cat12
+* mrtrix3
+
 ## Code
 https://github.com/csi-hamburg/hummel_processing/blob/main/pipelines/cat12/cat12.sh
 
