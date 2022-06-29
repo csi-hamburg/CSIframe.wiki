@@ -1,9 +1,9 @@
 Welcome to the hummel_processing wiki!
 
 # Table of contents
-  * Data preparation
-     * [Bidsification](https://github.com/csi-hamburg/CSIframe/wiki/Bidsification-of-raw-DICOMS)
-  * Diffusion MRI processing
+## Data preparation
+  * [Bidsification](https://github.com/csi-hamburg/CSIframe/wiki/Bidsification-of-raw-DICOMS)
+## Diffusion MRI processing
      * [DWI Preprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/Diffusion-MRI-Preprocessing)
      * [Structural Connectome Reconstruction](https://github.com/csi-hamburg/hummel_processing/wiki/Structural-Connectome-Reconstruction)
   * Functional MRI processing
