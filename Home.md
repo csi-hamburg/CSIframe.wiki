@@ -9,6 +9,8 @@ Welcome to the CSIframe wiki!
 ## Functional MRI processing
   * [fMRI preprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Preprocessing)
   * [Functional connectome reconstruction](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-Connectome-Reconstruction)
+Connectomics
+  * [Graph measure computation](https://github.com/csi-hamburg/CSIframe/wiki/Graph-measures)
 ## WMH Segmentation
   * [Step 1: WMH Segmentation: Preparation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-1:-Preparation)
   * [Step 2: WMH segmentation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-2)
