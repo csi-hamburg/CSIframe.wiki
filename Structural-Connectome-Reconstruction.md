@@ -26,7 +26,7 @@ https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/qsiprep/qsiprep.sh
 
 | Name | Content |
 | - | - | 
-| qsirecon/*/ | |
+| **qsirecon/*/** | |
 | *_atlas.mif.gz | each atlas volume saved as .mif.gz |
 | *_atlas.nii.gz | each atlas volume saved as .nii.gz |
 | *_mrtrixLUT.txt | each atlas mrtrix look up table |
