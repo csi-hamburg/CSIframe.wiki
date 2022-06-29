@@ -5,7 +5,7 @@ Welcome to the CSIframe wiki!
   * [Bidsification](https://github.com/csi-hamburg/CSIframe/wiki/Bidsification)
 ## Diffusion MRI processing
   * [DWI preprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/Diffusion-MRI-Preprocessing)
-  * [Structural connectome ceconstruction](https://github.com/csi-hamburg/hummel_processing/wiki/Structural-Connectome-Reconstruction)
+  * [Structural connectome reconstruction](https://github.com/csi-hamburg/hummel_processing/wiki/Structural-Connectome-Reconstruction)
 ## Functional MRI processing
   * [fMRI preprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Preprocessing)
   * [Functional connectome reconstruction](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-Connectome-Reconstruction)
