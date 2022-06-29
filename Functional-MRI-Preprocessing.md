@@ -23,7 +23,7 @@ Preprocessing of resting state fMRI data leverages [fMRIprep](https://fmriprep.o
 
 ## Pipeline specific dependencies
 ### Pipelines which need to be run first
-* bidsify
+* [bidsify](https://github.com/csi-hamburg/CSIframe/wiki/Bidsification)
 ### Containers
 * fmriprep
 
