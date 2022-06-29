@@ -18,6 +18,6 @@ Connectomics
 ## ASL MRI processing
   * [ASL preprocessing](https://github.com/csi-hamburg/CSIframe/wiki/ASL-preprocessing)
   * [CBF estimation](https://github.com/csi-hamburg/hummel_processing/wiki/CBF-estimation)
-
+## Olfactory bulb segmentation
 
 * notiz carola: changes to LOCATE scripts in LOCATE_testing.m, LOCATE_training.m + copying_image_geometry.m
