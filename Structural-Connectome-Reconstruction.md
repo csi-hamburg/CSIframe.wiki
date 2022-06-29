@@ -23,7 +23,7 @@ If you want to perform QSIrecon only, provide the flag `--recon-only` in additio
 
 ## Code
 
-https://github.com/csi-hamburg/hummel_processing/blob/main/pipelines/qsiprep/qsiprep.sh
+https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/qsiprep/qsiprep.sh
 
 
 ## Outputs
