@@ -13,7 +13,7 @@ Welcome to the hummel_processing wiki!
      * [Step 2: WMH segmentation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-2)
      * [Step 3: WMH Segmentation: Postprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-3:-Postprocessing)
   * ASL MRI processing
-     * [Preprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-2)
+     * [ASL preprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-2)
      * [CBF Estimation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-2)
 
 
