@@ -21,6 +21,12 @@ Preprocessing of resting state fMRI data leverages [fMRIprep](https://fmriprep.o
 * Confounds estimation
 * ICA-AROMA denoising
 
+## Pipeline specific dependencies
+### Pipelines which need to be run first
+* bidsify
+### Containers
+* fmriprep
+
 ## Code
 https://github.com/csi-hamburg/hummel_processing/blob/main/pipelines/fmriprep/fmriprep.sh
 
