@@ -17,8 +17,8 @@ This pipeline provides a global and per-hemisphere output of peak width of skele
 
 ## Code
 
-[psmd_csi.sh](https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/psmd/psmd_miac.sh)
-[psmd_miac.sh](https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/psmd/psmd_csi.sh)
+* [psmd_csi.sh](https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/psmd/psmd_miac.sh)
+* [psmd_miac.sh](https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/psmd/psmd_csi.sh)
 
 ## Inputs
 
