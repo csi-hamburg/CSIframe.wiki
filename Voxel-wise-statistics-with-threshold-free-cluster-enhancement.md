@@ -37,7 +37,7 @@ Based on the [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/pr
 | stats_*null_dist_t*.txt | Null distributions map, one per contrast per diffusion index |
 | stats_*std_dev.mif | STD map |
 | stats_*std_effect_t*.mif | , one per contrast per diffusion index |
-| stats_*tabs_effect_t*.mif | , one per contrast per diffusion index |
+| stats_\*tabs_effect_t\*.mif | , one per contrast per diffusion index |
 
 ## Usage note
 Contrast (contrast_tbss.txt, contrast_tbss_fba.txt), design matrix (design_tbss.txt, design_tbss_fba.txt) and path list (files_fw.txt, ...) files need to be provided manually. Put into a specific hypothesis (e.g. `tfce_tbss_group_comparison_patients_controls`) directory within `data/statistics`, which you need to reference during submission.
