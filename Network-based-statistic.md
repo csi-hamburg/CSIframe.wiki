@@ -1,8 +1,8 @@
-Network-based statistic as implemented in MRTrix3's (connectomestat)[https://mrtrix.readthedocs.io/en/latest/reference/commands/fixelcfestats.html]
+Network-based statistic as implemented in MRTrix3's [connectomestat](https://mrtrix.readthedocs.io/en/latest/reference/commands/fixelcfestats.html)
 
 ## Pipeline description
 ### Anatomical preprocessing
-* General linear model of connectome weights
+* General linear model of connectomes
 
 ## Pipeline specific dependencies
 ### Pipelines which need to be run first
