@@ -1,1 +1,0 @@
-Statistics on connectomes via threshold-free network-based statistics as implemented in MRtrix3's `connectomestats`
