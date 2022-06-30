@@ -25,7 +25,7 @@ https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/statistics/statistic
 | **statistics/hypothesis_directory/** |  |
 | contrast.txt  | Contrast file |
 | design.txt  | Design matrix |
-| files.txt | List containing file paths; length has to match that of design matrices |
+| files.txt | List containing file paths relative to hypothesis directory; length has to match that of design matrices |
 
 
 ## Outputs
