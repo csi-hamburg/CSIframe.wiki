@@ -4,7 +4,8 @@ Voxel-wise statistics employing threshold-free cluster enhancement as implemente
 ### Pipelines which need to be run first
 * [bidsify](https://github.com/csi-hamburg/CSIframe/wiki/Bidsification)
 * [freewater](https://github.com/csi-hamburg/CSIframe/wiki/Free-Water-Imaging)
-* [tbss](https://github.com/csi-hamburg/CSIframe/wiki/Tract-Based-Spatial-Statistics)
+* [fba](https://github.com/csi-hamburg/CSIframe/wiki/Fixel-Based-Analysis)
+* [tbss_fixel](https://github.com/csi-hamburg/CSIframe/wiki/Tract-Based-Spatial-Statistics)
 ### Containers
 * mrtrix3
 * fsl
