@@ -37,8 +37,8 @@ This pipeline provides a global and per-hemisphere output of peak width of skele
 | *_psmd.csv | Individual csv files with PSMD values |
 | tbss | Directory containing TBSS output (can be used for QA) |
 | - | - |
-| **psmd_csi/derivatives/*dwi/** or **psmd_miac/derivatives/*/dwi/**
+| **psmd_csi/derivatives/*/dwi/** or **psmd_miac/derivatives/*/dwi/**
 | group_*_psmd.csv | csv file for each session separately, containing all subjects |
 
 ## Addressing dataset idiosyncrasies
-Depending on your study population the MIAC workflow, using FNIRT for non-linear registration to MNI space, may provide insufficient registration quality. In our observation, using the ANTs SyN algorithm worked much better (psmd_csi.sh)
+Depending on your study population the MIAC workflow, using FNIRT for non-linear registration to MNI space, may provide insufficient registration quality. In our observation, using the ANTs SyN algorithm worked much better (psmd_csi.sh).
