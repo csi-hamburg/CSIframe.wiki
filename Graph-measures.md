@@ -51,6 +51,6 @@ Examplified for different atlas parcellations and processing steps
 
 ## Usage note
 
-As this pipeline requires 1 matlab license per job, the license limitations of our HCP need to be considered. Hence, the pipeline is conceptualized to run on group level (=1 job for all subjects). However, in contrast to other pipelines (e.g., for population template creation in FBA) this is not strictly necessary and just a precaution to prevent exhausting the license pool. We recommend to split the sample manually and run not more than 25 jobs at the same time. Please also mind your job limitations here: typically your jobs will be terminated after 12-24h.
+As this pipeline requires 1 matlab license per job, the license limitations of our HCP need to be considered. Hence, the pipeline is conceptualized to run on group level (=1 job for all subjects). However, in contrast to other pipelines (e.g., for population template creation in FBA) this is not strictly necessary and just a precaution to prevent exhausting the license pool. We recommend to split the sample manually and run not more than 25 jobs at the same time. Here you can use the subsample submission, i.e., `bash -x 01_pipelines_submission.sh sub-x sub-y sub-z`. Please also mind your job limitations: typically your jobs will be terminated after 12-24h.
 
 The pipeline will automatically consider all schaefer parcellation connectomes provided by qsiprep or xcpengine respectively. Connectomes will be extracted and propagated automatically from the output files (.mat) of the respective pipelines
