@@ -45,7 +45,7 @@ https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/statistics/statistic
 | std_effect_t\*.mif | , one per contrast per diffusion index |
 | tvalue_effect_t\*.mif | t-value maps, one per contrast per diffusion index |
 | uncorrected_pvalue_t\*.mif | Uncorrected p-value maps, one per contrast per diffusion index |
-| Zstat_t\*.mif | Uncorrected p-value maps, one per contrast per diffusion index |
+| Zstat_t\*.mif | z-statistic maps, one per contrast per diffusion index |
 
 ## Usage note
 Contrast, design matrix and path list files need to be provided manually. Put into a specific hypothesis (e.g. `cfe_group_comparison_patients_controls`) directory within `data/statistics`, which you need to reference during submission.
