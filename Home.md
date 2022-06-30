@@ -25,7 +25,8 @@ Welcome to the CSIframe wiki!
 ## Olfactory bulb segmentation
   * [olfsegnet](https://github.com/csi-hamburg/CSIframe/wiki/Olfactory-bulb-segmentation)
 ## Statistics
-  * [Voxel-wise permutation-Based testing](https://github.com/csi-hamburg/CSIframe/wiki/Voxel-wise-statistics-with-threshold-free-cluster-enhancement)
-  * [Fixel-wise permutation-Based testing](https://github.com/csi-hamburg/CSIframe/wiki/Fixel-wise-statistics-with-connectivity-based-fixel-enhancement)
+  * [Voxel-wise permutation-based testing](https://github.com/csi-hamburg/CSIframe/wiki/Voxel-wise-statistics-with-threshold-free-cluster-enhancement)
+  * [Fixel-wise permutation-based testing](https://github.com/csi-hamburg/CSIframe/wiki/Fixel-wise-statistics-with-connectivity-based-fixel-enhancement)
+  * [Network-based statistic](https://github.com/csi-hamburg/CSIframe/wiki/Network-based-statistic)
 
 * notiz carola: changes to LOCATE scripts in LOCATE_testing.m, LOCATE_training.m + copying_image_geometry.m
