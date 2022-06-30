@@ -31,7 +31,6 @@ https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/statistics/statistic
 
 
 ## Outputs
-Based on the [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/preprocessing.html#preprocessed-data-qsiprep-derivatives).
 
 | Name | Content |
 | - | - |
