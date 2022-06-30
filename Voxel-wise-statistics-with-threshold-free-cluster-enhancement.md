@@ -40,7 +40,7 @@ Based on the [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/pr
 | stats_*tabs_effect_t*.mif | , one per contrast per diffusion index |
 
 ## Usage note
-Contrast, design and file list files need to be provided manually
+Contrast (contrast_tbss.txt, contrast_tbss_fba.txt), design matrix (design_tbss.txt, design_tbss_fba.txt) and path list (files_fw.txt, ...) files need to be provided manually. Put into a specific hypothesis (e.g. `tfce_tbss_group_comparison_patients_controls`) directory within `data/statistics`, which you need to reference during submission.
 
 ### Exemplary files with fake content
 contrast_tbss.txt
@@ -60,5 +60,6 @@ files_fw.txt
 ../../../data/tbss_fixel/sub-x/ses-1/dwi/sub-x_ses-1_space-fodtemplate_desc-skeleton_FW.nii.gz
 ../../../data/tbss_fixel/sub-y/ses-1/dwi/sub-y_ses-1_space-fodtemplate_desc-skeleton_FW.nii.gz
 ../../../data/tbss_fixel/sub-z/ses-1/dwi/sub-z_ses-1_space-fodtemplate_desc-skeleton_FW.nii.gz
+...
 ```
 
