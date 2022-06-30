@@ -2,6 +2,7 @@ Welcome to the CSIframe wiki!
 
 # Table of contents
 ## Data preparation
+  * [Dataset helper](https://github.com/csi-hamburg/CSIframe/wiki/The-dataset-helper)
   * [Bidsification](https://github.com/csi-hamburg/CSIframe/wiki/Bidsification)
 ## Diffusion MRI processing
   * [DWI preprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/Diffusion-MRI-Preprocessing)
