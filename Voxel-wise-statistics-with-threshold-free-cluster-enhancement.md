@@ -30,13 +30,13 @@ Based on the [qsiprep documentation](https://qsiprep.readthedocs.io/en/latest/pr
 | Name | Content |
 | - | - |
 | **statistics/hypothesis_directory/** |  |
-| stats_*abs_effect_t*.mif | Absolute effect map, one per contrast per diffusion index |
-| stats_*beta*.mif | Beta map, one per covariate per diffusion index |
-| stats_*fwe_1mpvalue_t*.mif | p-value map (FWE-corrected), one per contrast per diffusion index |
-| stats_*null_contributions_t*.mif | Null contributions map, one per contrast per diffusion index |
-| stats_*null_dist_t*.txt | Null distributions map, one per contrast per diffusion index |
+| stats_\*abs_effect_t\*.mif | Absolute effect map, one per contrast per diffusion index |
+| stats_\*beta\*.mif | Beta map, one per covariate per diffusion index |
+| stats_\*fwe_1mpvalue_t\*.mif | p-value map (FWE-corrected), one per contrast per diffusion index |
+| stats_\*null_contributions_t\*.mif | Null contributions map, one per contrast per diffusion index |
+| stats_\*null_dist_t\*.txt | Null distributions map, one per contrast per diffusion index |
 | stats_*std_dev.mif | STD map |
-| stats_*std_effect_t*.mif | , one per contrast per diffusion index |
+| stats_\*std_effect_t\*.mif | , one per contrast per diffusion index |
 | stats_\*tabs_effect_t\*.mif | , one per contrast per diffusion index |
 
 ## Usage note
