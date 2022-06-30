@@ -1,5 +1,10 @@
 Voxel-wise statistics of diffusion indices employing threshold-free cluster enhancement as implemented in MRTrix3's (mrclusterstats)[https://mrtrix.readthedocs.io/en/latest/reference/commands/mrclusterstats.html]
 
+## Pipeline description
+### Anatomical preprocessing
+* TFCE
+* Computation of proportion of significant voxels
+
 ## Pipeline specific dependencies
 ### Pipelines which need to be run first
 * [bidsify](https://github.com/csi-hamburg/CSIframe/wiki/Bidsification)
