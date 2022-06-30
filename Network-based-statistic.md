@@ -43,7 +43,7 @@ https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/statistics/statistic
 | Zstat_t\*.mif | z-statistic maps, one per contrast per diffusion index |
 
 ## Usage note
-Contrast, design matrix and path list files need to be provided manually. Put into a specific hypothesis (e.g. `nbs_schaefer100_group_comparison_patients_controls`) directory within `data/statistics`, which you need to reference during submission. In case you want to perform statistics on connectomes provided by from qsiprep or xcpengine you should store them as a whitespace-separated matrix in a text file.
+Contrast, design matrix and path list files need to be provided manually. Put into a specific hypothesis (e.g. `nbs_schaefer100_group_comparison_patients_controls`) directory within `data/statistics`, which you need to reference during submission. This pipeline can operate on any connectomes given they are correctly stored and the respective paths are provided. In case you want to perform statistics on connectomes provided by from qsiprep or xcpengine you should store them as a whitespace-separated matrix in a text file.
 
 ### Exemplary files
 contrast.txt
