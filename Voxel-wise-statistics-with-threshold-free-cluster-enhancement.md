@@ -27,7 +27,7 @@ https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/statistics/statistic
 | contrast_tbss.txt  | Contrast file |
 | design_tbss_fba.txt  | Separate design file for FC and FDC as these require to add intracranial volume as a confounder |
 | design_tbss.txt  | Design file |
-| files_* | List containing paths to image files; length has to match that of design_tbss.txt (mind for FC and FDC that of design_tbss_fba.txt) |
+| files_* | List containing paths (relative to hypothesis directory) to image files; length has to match that of design_tbss.txt (mind for FC and FDC that of design_tbss_fba.txt) |
 
 
 ## Outputs
