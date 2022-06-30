@@ -1,4 +1,4 @@
-Fixel-wise statistics of fixel indices employing connectivity-based fixel enhancement as implemented in MRTrix3's (fixelcfestats)[https://mrtrix.readthedocs.io/en/latest/reference/commands/fixelcfestats.html]
+Fixel-wise statistics of fixel indices employing connectivity-based fixel enhancement as implemented in MRTrix3's [fixelcfestats](https://mrtrix.readthedocs.io/en/latest/reference/commands/fixelcfestats.html)
 
 ## Pipeline description
 * General linear model of fixel statistics + connectivity-based fixel enhancement
