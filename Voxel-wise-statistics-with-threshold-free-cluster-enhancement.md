@@ -1,4 +1,4 @@
-Voxel-wise statistics employing threshold-free cluster enhancement as implemented in MRTrix3's (mrclusterstats)[https://mrtrix.readthedocs.io/en/latest/reference/commands/mrclusterstats.html]
+Voxel-wise statistics of diffusion indices employing threshold-free cluster enhancement as implemented in MRTrix3's (mrclusterstats)[https://mrtrix.readthedocs.io/en/latest/reference/commands/mrclusterstats.html]
 
 ## Pipeline specific dependencies
 ### Pipelines which need to be run first
