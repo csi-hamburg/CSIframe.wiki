@@ -7,6 +7,9 @@ Welcome to the CSIframe wiki!
   * [DWI preprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/Diffusion-MRI-Preprocessing)
   * [Structural connectome reconstruction](https://github.com/csi-hamburg/hummel_processing/wiki/Structural-Connectome-Reconstruction)
   * [Free-Water Imaging](https://github.com/csi-hamburg/hummel_processing/wiki/Free-Water-Imaging)
+  * [Fixel-Based Analysis](https://github.com/csi-hamburg/hummel_processing/wiki/Fixel-Based-Analysis)
+  * [Tract-Based Spatial Statistics](https://github.com/csi-hamburg/hummel_processing/wiki/Tract-Based-Spatial-Statistics)
+  * [Peak-Width of Skeletonized Mean Diffusivity](https://github.com/csi-hamburg/hummel_processing/wiki/Peak-Width-of-Skeletonized-Mean-Diffusivity)
 ## Functional MRI processing
   * [fMRI preprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Preprocessing)
   * [Functional connectome reconstruction](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-Connectome-Reconstruction)
@@ -21,5 +24,8 @@ Welcome to the CSIframe wiki!
   * [CBF estimation](https://github.com/csi-hamburg/hummel_processing/wiki/CBF-estimation)
 ## Olfactory bulb segmentation
   * [olfsegnet](https://github.com/csi-hamburg/CSIframe/wiki/Olfactory-bulb-segmentation)
+## Statistics
+  * Voxel-Wise Permutation-Based Testing
+  * Fixel-Wise Permutation-Based Testing
 
 * notiz carola: changes to LOCATE scripts in LOCATE_testing.m, LOCATE_training.m + copying_image_geometry.m
