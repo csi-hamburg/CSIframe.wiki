@@ -6,6 +6,7 @@ Welcome to the CSIframe wiki!
 ## Diffusion MRI processing
   * [DWI preprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/Diffusion-MRI-Preprocessing)
   * [Structural connectome reconstruction](https://github.com/csi-hamburg/hummel_processing/wiki/Structural-Connectome-Reconstruction)
+  * [Free-Water Imaging](https://github.com/csi-hamburg/hummel_processing/wiki/Free-Water-Imaging)
 ## Functional MRI processing
   * [fMRI preprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Preprocessing)
   * [Functional connectome reconstruction](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-Connectome-Reconstruction)
