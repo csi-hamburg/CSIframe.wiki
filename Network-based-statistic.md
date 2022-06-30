@@ -1,4 +1,4 @@
-Network-based statistic as implemented in MRTrix3's [connectomestat](https://mrtrix.readthedocs.io/en/latest/reference/commands/fixelcfestats.html)
+Network-based statistic as implemented in MRTrix3's [connectomestats](https://mrtrix.readthedocs.io/en/latest/reference/commands/fixelcfestats.html)
 
 ## Pipeline description
 ### Anatomical preprocessing
