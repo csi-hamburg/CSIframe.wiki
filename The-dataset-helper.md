@@ -1,3 +1,5 @@
+The dataset helper is designed to help with annoying and laborious data logistics tasks
+
 |Helper script|Functionality|
 |-|-|
 |finalize_superdataset| Checks existence of code/ and establishes data/ and envs/ within superdataset |
