@@ -1,4 +1,4 @@
-The dataset helper is designed to help with annoying and laborious data logistics tasks
+The dataset helper is designed to help with annoying and laborious data logistics tasks.
 
 |Helper script|Functionality|
 |-|-|
