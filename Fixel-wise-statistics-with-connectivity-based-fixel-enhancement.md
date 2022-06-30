@@ -10,11 +10,10 @@ Fixel-wise statistics of fixel indices employing connectivity-based fixel enhanc
 * [fba 1-4](https://github.com/csi-hamburg/CSIframe/wiki/Fixel-Based-Analysis)
 ### Containers
 * mrtrix3
-* fsl
 
 ## Code
 
-https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/statistics/statistics_tfce_tbss.sh
+https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/statistics/statistics_cfe.sh
 
 ## Inputs
 | Name | Content |
