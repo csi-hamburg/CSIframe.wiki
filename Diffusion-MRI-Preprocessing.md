@@ -16,7 +16,7 @@ Preprocessing of MR diffusion imaging data leverages QSIprep - a preconfigured p
 
 ## Pipeline specific dependencies
 ### Pipelines which need to be run first
-* bidsify
+* [bidsify](https://github.com/csi-hamburg/CSIframe/wiki/Bidsification)
 ### Containers
 * qsiprep
 
