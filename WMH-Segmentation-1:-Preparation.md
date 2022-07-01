@@ -18,7 +18,7 @@ https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/wmh/wmh_01_prep.sh
 | Name | Content |
 | - | - |
 
-## Inputs
+## Outputs
 | Name | Content |
 | - | - |
 
