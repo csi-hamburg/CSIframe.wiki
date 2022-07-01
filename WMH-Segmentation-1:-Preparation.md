@@ -1,12 +1,27 @@
 # Pipeline description
 This pipeline contains the preprocessing of the anatomical images for the WMH segmentation.
 
-## Prerequisites
-### Software
-- fsl
-- freesurfer
-- mrtrix
-- antsrnet
+## Pipeline specific dependencies
+### Pipelines which need to be run first
+* [Functional-MRI-processing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing)
+### Containers
+* fsl
+* freesurfer
+* mrtrix
+* antsrnet
+
+## Code
+
+https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/wmh/wmh_01_prep.sh
+
+## Inputs
+| Name | Content |
+| - | - |
+
+## Inputs
+| Name | Content |
+| - | - |
+
 
 ### Data
 - a FLAIR image, without any preprocessing
