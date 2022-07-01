@@ -13,7 +13,7 @@ This pipeline contains the postprocessing of the segmented WMH.
 * mrtrix
 * antsrnet
 ### Additional data
-* [tpl-MNI152NLin2009cAsym templates from templateflow](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)
+* [tpl-MNI152NLin2009cAsym templates from templateflow](https://github.com/templateflow/tpl-MNI152NLin2009cAsym) - save this in $ENV_DIR/standard/
 
 ## Code
 
