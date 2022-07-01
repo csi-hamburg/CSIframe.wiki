@@ -1,15 +1,26 @@
 # Pipeline description
 This pipeline contains the segmentation of WMH.
 
-## Prerequisites
-### Software
-- fsl
-- freesurfer
-- mrtrix
-- antsrnet
+## Pipeline specific dependencies
+### Pipelines which need to be run first
+* [WMH Segmentation: Preparation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-1:-Preparation)
+### Containers
+* fsl
+* freesurfer
+* mrtrix
+* antsrnet
 
-### Data
-- output from [WMH Segmentation: Preparation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-1:-Preparation)
+## Code
+
+https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/wmh/wmh_02_segment.sh
+
+## Inputs
+| Name | Content |
+| - | - |
+
+## Outputs
+| Name | Content |
+| - | - |
 
 # Initial start
 When starting this script from 01_pipelines_submission, some initial options can be set:
