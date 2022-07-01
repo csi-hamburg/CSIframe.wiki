@@ -1,6 +1,7 @@
 # Pipeline description
 This pipeline contains the postprocessing of the segmented WMH.
 
+
 ## Prerequisites
 ### Software
 - fsl
