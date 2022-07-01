@@ -17,20 +17,38 @@ https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/wmh/wmh_01_prep.sh
 ## Inputs
 | Name | Content |
 | - | - |
+| **raw_bids/*/anat/** | |
+| *_FLAIR.nii.gz | FLAIR |
+| - | - |
+| **fmriprep/*/anat/** | |
+| *_desc-preproc_T1.nii.gz | Bias field corrected T1w |
+| *_desc-brain_mask.nii.gz | binary brain mask in T1 space |
+| *_from-T1w_to-MNI152NLin2009cAsym_mode-image_xfm.h5 | Composite (warp and affine) transform to transform T1w into MNI space |
+| - | - |
+| **$ENV_DIR/standard/** | |
+| tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz | MNI T1 template (Download [here](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)) |
+| tpl-MNI152NLin2009cAsym_res-01_desc-brain_T1w.nii.gz | MNI T1 brain-extracted template (Download [here](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)) |
+| - | - |
+| **freesurfer/*/mri/** | |
+| aseg.mgz | subcortical segmentation from freesurfer (generated within [fMRI prep](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing)) |
+| rawavg.mgz | freesurfer input |
+
 
 ## Outputs
-| Name | Content |
-| - | - |
+| Folder | Name | Content |
+| - | - | - |
+| **wmh/*/anat/** | | |
+| | *_desc-preproc_desc-brain_T1w.nii/.nii.gz | Brain-extracted T1w (both in *nii.gz and *.nii format) |
+| | *_space-FLAIR_desc-preproc_T1w.nii.gz | Preprocessed T1w rigidly registered to FLAIR space |
+| | *_from-T1_to-FLAIR_Composite.h5 | Warp (rigid registration) from T1w to FLAIR space |
+| | *_space-FLAIR_desc-brain_mask.nii.gz | Brain mask in FLAIR space |
+| | *_from-T1_to-FLAIR_InverseComposite.h5 | Warp (rigid registration) from FLAIR to T1w space | 
+| | *_FLAIR.nii | FLAIR in *.nii format |
+| | *_desc-brain_FLAIR.nii.gz | Brain-extracted FLAIR |
+| | *_desc-biascorr_FLAIR.nii.gz | Bias-corrected FLAIR | 
+| | *_space-T1_desc-biascorr_FLAIR.nii.gz | Bias-corrected FLAIR in T1 space |
+| | *_desc-biascorr_desc-brain_FLAIR.nii.gz | 
 
-
-### Data
-- a FLAIR image, without any preprocessing
-- for all of the following, run [Functional-MRI-processing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing):
-     - a preprocessed T1-image 
-     - a brain mask in T1-space 
-     - a warpfield from T1 to MNI-space
-     - an MNI template in two forms: 1) whole, and 2) brain-extracted. We used the [tpl-MNI152NLin2009cAsym templates from templateflow](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)
-     - freesurfer output 
 
 # Applied commands
 Anatomy of this script:
@@ -51,7 +69,6 @@ Anatomy of this script:
 ## 2. Creation of white matter mask
 We will not save all the output that is created, because 90% of the files are just temporary files that we do not need again. The only files that we save are the white matter masks, the ventricle masks and the finalized mask for the filtering. The rest will not be saved. If you need additional output, change the path of the output file in the script from "/tmp/.." to "$OUT_DIR/.."
 
-All the masks used in this part are output from freesurfer run within [Functional-MRI-processing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing).
 
 The single steps of these commands are:
 - registration from fsaverage space to single-subject space with mri_label2vol and conversion from .mgz file type to nifti (CMD_prepare_wmmask and CMD_convert_wmmask)
