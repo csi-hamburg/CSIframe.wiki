@@ -4,6 +4,7 @@ This pipeline contains the segmentation of WMH.
 ## Pipeline specific dependencies
 ### Pipelines which need to be run first
 * [WMH Segmentation: Preparation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-1:-Preparation)
+* [Functional-MRI-processing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing)
 ### Containers
 * fsl
 * freesurfer
