@@ -12,7 +12,7 @@ Reconstruction of structural connectomes is based on [QSIprep](https://qsiprep.r
 ## Pipeline specific dependencies
 ### Pipelines which need to be run first
 * [bidsify](https://github.com/csi-hamburg/CSIframe/wiki/Bidsification)
-* [fmriprep] for hybrid surface volume segmentation FreeSurfer outputs are required
+* fmriprep (for hybrid surface volume segmentation FreeSurfer outputs are required)
 * [qsiprep](https://github.com/csi-hamburg/CSIframe/wiki/Diffusion-MRI-Preprocessing) (given you only perform the QSIrecon workflow)
 
 ### Containers
