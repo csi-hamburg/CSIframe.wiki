@@ -36,8 +36,6 @@ https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/wmh/wmh_01_prep.sh
 
 
 ## Outputs
-Some outputs are temporary files which are only needed for other output but not saved longitudinally. These files are saved under /tmp/. If files of the temporary output are wished to be saved, change "/tmp/" to "$OUT_DIR/". 
-
 | Folder | Name | Content |
 | - | - | - |
 | **wmh/*/anat/** | | |
@@ -56,3 +54,6 @@ Some outputs are temporary files which are only needed for other output but not 
 | | *_distancemap.nii.gz | Distancemap indicating the distance in voxel from the ventricles. Available in T1, FLAIR and MNI space. |
 | | *_desc-wmperi_mask.nii.gz | Mask of the periventricular white matter. Available in T1, FLAIR and MNI space. This mask also includes the ventricles, since the ventricle mask is rather rough and eventually cuts out caps of the periventricular white matter - a region that is important to be included in the WMH segmentation. |
 | | *_desc-wmdeep_mask.nii.gz | Mask of the deep white matter. Available in T1, FLAIR and MNI space. |
+
+# Addressing dataset idiosyncrasies
+In the script, not all outputs are saved. Some files are temporary files which are only needed for further processing of the script but not saved to save storage. These files can be identified by being saved under /tmp/. If files of the temporary output are wished to be saved, change "/tmp/" to "$OUT_DIR/". Files that are temporarily in this script are part of the white matter filter mask creation.
