@@ -7,7 +7,7 @@ This pipeline contains the preprocessing of the anatomical images for the WMH se
 
 ## Pipeline specific dependencies
 ### Pipelines which need to be run first
-* [Functional-MRI-processing](https://github.com/csi-hamburg/CSIframe/wiki/Functional-MRI-Processing)
+* [Functional-MRI-processing](https://github.com/csi-hamburg/CSIframe/wiki/Functional-MRI-Preprocessing)
 ### Containers
 * fsl
 * freesurfer
@@ -31,7 +31,7 @@ https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/wmh/wmh_01_prep.sh
 | | tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz | MNI T1 template (Download [here](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)) |
 | | tpl-MNI152NLin2009cAsym_res-01_desc-brain_T1w.nii.gz | MNI T1 brain-extracted template (Download [here](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)) |
 | **freesurfer/*/mri/** | | |
-| | aseg.mgz | subcortical segmentation from freesurfer (generated within [fMRI prep](https://github.com/csi-hamburg/CSIframe/wiki/Functional-MRI-Processing)) |
+| | aseg.mgz | subcortical segmentation from freesurfer (generated within [fMRI prep](https://github.com/csi-hamburg/CSIframe/wiki/Functional-MRI-Preprocessing)) |
 | | rawavg.mgz | freesurfer input |
 
 
@@ -44,7 +44,7 @@ In the script, not all outputs are saved. Some files are temporary files which a
 | | *_desc-preproc_desc-brain_T1w.nii/.nii.gz | Brain-extracted T1w (both in *nii.gz and *.nii format) |
 | | *_space-FLAIR_desc-preproc_T1w.nii.gz | Preprocessed T1w rigidly registered to FLAIR space |
 | | *_from-T1_to-FLAIR_Composite.h5 | Warp (rigid registration) from T1w to FLAIR space |
-| | *_desc-brain_mask.nii.gz | Brain mask, available in FLAIR and MNI space. (Native space is T1, output from [Functional-MRI-processing](https://github.com/csi-hamburg/CSIframe/wiki/Functional-MRI-Processing) |
+| | *_desc-brain_mask.nii.gz | Brain mask, available in FLAIR and MNI space. (Native space is T1, output from [Functional-MRI-processing](https://github.com/csi-hamburg/CSIframe/wiki/Functional-MRI-Preprocessing) |
 | | *_from-T1_to-FLAIR_InverseComposite.h5 | Warp (rigid registration) from FLAIR to T1w space | 
 | | *_FLAIR.nii | FLAIR in *.nii format |
 | | *_desc-brain_FLAIR.nii.gz | Brain-extracted FLAIR. Available in native FLAIR space, in T1 and MNI space. |
