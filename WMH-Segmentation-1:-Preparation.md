@@ -47,7 +47,7 @@ In the script, not all outputs are saved. Some files are temporary files which a
 | | *_desc-brain_mask.nii.gz | Brain mask, available in FLAIR and MNI space. (Native space is T1, output from [Functional-MRI-processing](https://github.com/csi-hamburg/CSIframe/wiki/Functional-MRI-Preprocessing) |
 | | *_from-T1_to-FLAIR_InverseComposite.h5 | Warp (rigid registration) from FLAIR to T1w space | 
 | | *_FLAIR.nii | FLAIR in *.nii format |
-| | *_desc-brain_FLAIR.nii.gz | Brain-extracted FLAIR. Available in native FLAIR space, in T1 and MNI space. |
+| | *_desc-brain_FLAIR.nii.gz | Brain-extracted FLAIR. Available in native FLAIR space, in T1 and MNI space. Note: different from *_desc-biascorr_desc-brain_FLAIR.nii.gz . |
 | | *_desc-biascorr_FLAIR.nii.gz | Bias-corrected FLAIR. Available in native FLAIR space, in T1 and MNI space. | 
 | | *_desc-biascorr_desc-brain_FLAIR.nii.gz | Bias-corrected brain-extracted FLAIR. Available in native FLAIR space, in T1 and MNI space. |
 | | *_desc-wm_mask.nii.gz | a white matter mask, including all white matter (normal appearing and lesioned), segmented by Freesurfer recon-all. Available both in T1, FLAIR and MNI space. |
