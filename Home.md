@@ -20,6 +20,9 @@ Welcome to the CSIframe wiki!
   * [Step 1: WMH Segmentation: Preparation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-1:-Preparation)
   * [Step 2: WMH segmentation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-2)
   * [Step 3: WMH Segmentation: Postprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-3:-Postprocessing)
+
+* notiz carola: changes to LOCATE scripts in LOCATE_testing.m, LOCATE_training.m + copying_image_geometry.m
+
 ## ASL MRI processing
   * [ASL preprocessing](https://github.com/csi-hamburg/CSIframe/wiki/ASL-preprocessing)
   * [CBF estimation](https://github.com/csi-hamburg/hummel_processing/wiki/CBF-estimation)
@@ -30,4 +33,3 @@ Welcome to the CSIframe wiki!
   * [Fixel-wise permutation-based testing](https://github.com/csi-hamburg/CSIframe/wiki/Fixel-wise-statistics-with-connectivity-based-fixel-enhancement)
   * [Network-based statistic](https://github.com/csi-hamburg/CSIframe/wiki/Network-based-statistic)
 
-* notiz carola: changes to LOCATE scripts in LOCATE_testing.m, LOCATE_training.m + copying_image_geometry.m
