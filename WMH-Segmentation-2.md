@@ -54,11 +54,16 @@ The inputs needed for segmentation of WMH depend on the algorithm applied.
 | | *for validation:* **Masterfile** | masterfile.txt | wmh/sourcedata/BIANCA_training |
 | | *for testing and validation:* **Classifier** | classifierdata | wmh/sourcedata/BIANCA_training |
 | | *for testing and validation:* **FLIRT warp from FLAIR to MNI space** | *_from-FLAIR_to-MNI_flirtwarp.txt | wmh/*/anat/ |
-| [lga](https://www.applied-statistics.de/lst.html) | **Preprocessed T1 registered in FLAIR in .nii format** | *_space-FLAIR_desc-preproc_T1w.nii | wmh/*/anat/ (pay attention that in the script, the absolute path is required) |
-| | FLAIR image in .nii format | *_FLAIR.nii | wmh/*/anat/ (pay attention that in the script, the absolute path is required) |
-| [lpa](https://www.applied-statistics.de/lst.html) | | | |
-| [samseg](https://surfer.nmr.mgh.harvard.edu/fswiki/Samseg) | | | |
-| [LOCATE](https://git.fmrib.ox.ac.uk/vaanathi/LOCATE-BIANCA) | | | |
+| [lga](https://www.applied-statistics.de/lst.html) or [lpa](https://www.applied-statistics.de/lst.html) | **Preprocessed T1 registered in FLAIR in .nii format** | *_space-FLAIR_desc-preproc_T1w.nii | wmh/*/anat/ (pay attention that in the script, the absolute path is required) |
+| | **FLAIR image in .nii format** | *_FLAIR.nii | wmh/*/anat/ (pay attention that in the script, the absolute path is required) |
+| [samseg](https://surfer.nmr.mgh.harvard.edu/fswiki/Samseg) | **FLAIR image** | *_FLAIR.nii.gz | raw_bids/*/anat/ |
+| | **T1 image in FLAIR space** | *_space-FLAIR_desc-preproc_T1w.nii.gz | wmh/*/anat/ | 
+| [LOCATE](https://git.fmrib.ox.ac.uk/vaanathi/LOCATE-BIANCA) | **Brain-extracted FLAIR image** | *_desc-brain_FLAIR.nii.gz | wmh/*/anat/ |
+| | **Preprocessed T1 image in FLAIR space** | *_space-FLAIR_desc-preproc_T1w.nii.gz | wmh/*/anat/ |
+| | **Brain mask in FLAIR space** | *_space-FLAIR_desc-brain_mask.nii.gz | wmh/*/anat/ |
+| | **Distancemap** indicating distance to the ventricles. In FLAIR space | *_space-FLAIR_distancemap.nii.gz | wmh/*/anat/ |
+| | **Segmentation**. Since LOCATE is an algorithm for local thresholding of probability masks, it needs as input a previously segmented WMH mask by one of the other algorithms. | *_space-FLAIR_desc-wmh_desc-[ALGORITHM]_mask_raw.nii.gz | wmh/*/anat/[ALGORITHM]/ |
+| | *for training:* **manual segmented WMH mask** (required in FLAIR space) | *_DC_FLAIR_label4.nii.gz | $MAN_SEGMENTATION_DIR/*/anat/ |
 
 For ALL algorithms, post-processing requires the filter mask created in [WMH-prep](https://github.com/csi-hamburg/CSIframe/wiki/WMH-Segmentation-1:-Preparation). The mask is named [...]_space-FLAIR_desc-brainwithoutribbon_mask.nii.gz and saved in the folder wmh/*/anat/
 
