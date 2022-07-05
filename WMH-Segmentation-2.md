@@ -32,6 +32,8 @@ When starting this script from 01_pipelines_submission, some initial options can
 * freesurfer
 * mrtrix
 * antsrnet
+### Installation
+* matlab
 
 ## Code
 
@@ -42,13 +44,21 @@ The inputs needed for segmentation of WMH depend on the algorithm applied.
 
 | Algorithm | Required input | Name | Folder |
 | - | - | - | - |
-| antsrnet | **FLAIR image** (either bias-corrected or raw) | *raw:* *_FLAIR.nii.gz | raw_bids/*/anat/ |
+| [antsrnet](https://github.com/ANTsX/ANTsRNet) | **FLAIR image** (either bias-corrected or raw) | *raw:* *_FLAIR.nii.gz | raw_bids/*/anat/ |
 | | | *bias-corrected:* *_desc-biascorr_FLAIR.nii.gz | wmh/*/anat/ | 
 | | **T1 image in FLAIR space** | *_space-FLAIR_desc-preproc_T1w.nii.gz | wmh/*/anat/ | 
-| Bianca | **Brain-extracted T1 MNI template** | *tpl-MNI152NLin2009cAsym_res-01_desc-brain_T1w.nii.gz (Download [here](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)) | $ENV_DIR/standard/ |
+| [bianca](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BIANCA) | **Brain-extracted T1 MNI template** | *tpl-MNI152NLin2009cAsym_res-01_desc-brain_T1w.nii.gz (Download [here](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)) | $ENV_DIR/standard/ |
 | | **Brain-extracted FLAIR** | *_desc-brain_FLAIR.nii.gz | wmh/*/anat/ |
 | | **Preprocessed T1 registered in FLAIR'** | *_space-FLAIR_desc-preproc_T1w.nii.gz | wmh/*/anat/ |
 | | *for training and validation:* **manual segmented mask** (required in FLAIR space) | *_DC_FLAIR_label4.nii.gz | $MAN_SEGMENTATION_DIR/*/anat/ |
+| | *for validation:* **Masterfile** | masterfile.txt | wmh/sourcedata/BIANCA_training |
+| | *for testing and validation:* **Classifier** | classifierdata | wmh/sourcedata/BIANCA_training |
+| | *for testing and validation:* **FLIRT warp from FLAIR to MNI space** | *_from-FLAIR_to-MNI_flirtwarp.txt | wmh/*/anat/ |
+| [lga](https://www.applied-statistics.de/lst.html) | **Preprocessed T1 registered in FLAIR in .nii format** | *_space-FLAIR_desc-preproc_T1w.nii | wmh/*/anat/ (pay attention that in the script, the absolute path is required) |
+| | FLAIR image in .nii format | *_FLAIR.nii | wmh/*/anat/ (pay attention that in the script, the absolute path is required) |
+| [lpa](https://www.applied-statistics.de/lst.html) | | | |
+| [samseg](https://surfer.nmr.mgh.harvard.edu/fswiki/Samseg) | | | |
+| [LOCATE](https://git.fmrib.ox.ac.uk/vaanathi/LOCATE-BIANCA) | | | |
 
 For ALL algorithms, post-processing requires the filter mask created in [WMH-prep](https://github.com/csi-hamburg/CSIframe/wiki/WMH-Segmentation-1:-Preparation). The mask is named [...]_space-FLAIR_desc-brainwithoutribbon_mask.nii.gz and saved in the folder wmh/*/anat/
 
@@ -57,3 +67,7 @@ For ALL algorithms, post-processing requires the filter mask created in [WMH-pre
 | - | - |
 
 For each algorithm, the output has the same name (${1}_ses-${SESSION}_space-FLAIR_desc-wmh_desc-${ALGORITHM}_mask.nii.gz) and is located in a subdirectory within the subjectdir. For example, for subject 001, the output is saved in subject001/SESSION/anat/ALGORITHM_name/sub001_SESSION_space-FLAIR_desc-wmh_desc-${ALGORITHM}_mask.nii.gz. This final mask is a binarized mask.
+
+# Addressing dataset idiosyncrasies
+## Calculation on HPC
+When the algorithm LOCATE, lpa or lga is used, a local installation of matlab is required. Matlab is not suitable to be used within a container because of licensing issues. 
