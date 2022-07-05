@@ -38,8 +38,19 @@ When starting this script from 01_pipelines_submission, some initial options can
 https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/wmh/wmh_02_segment.sh
 
 ## Inputs
-| Name | Content |
-| - | - |
+The inputs needed for segmentation of WMH depend on the algorithm applied. 
+
+| Algorithm | Required input | Name | Folder |
+| - | - | - | - |
+| antsrnet | **FLAIR image** (either bias-corrected or raw) | *raw:* *_FLAIR.nii.gz | raw_bids/*/anat/ |
+| | | *bias-corrected:* *_desc-biascorr_FLAIR.nii.gz | wmh/*/anat/ | 
+| | **T1 image in FLAIR space** | *_space-FLAIR_desc-preproc_T1w.nii.gz | wmh/*/anat/ | 
+| Bianca | **Brain-extracted T1 MNI template** | *tpl-MNI152NLin2009cAsym_res-01_desc-brain_T1w.nii.gz (Download [here](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)) | $ENV_DIR/standard/ |
+| | **Brain-extracted FLAIR** | *_desc-brain_FLAIR.nii.gz | wmh/*/anat/ |
+| | **Preprocessed T1 registered in FLAIR'** | *_space-FLAIR_desc-preproc_T1w.nii.gz | wmh/*/anat/ |
+| | *for training and validation:* **manual segmented mask** (required in FLAIR space) | *_DC_FLAIR_label4.nii.gz | $MAN_SEGMENTATION_DIR/*/anat/ |
+
+For ALL algorithms, post-processing requires the filter mask created in [WMH-prep](https://github.com/csi-hamburg/CSIframe/wiki/WMH-Segmentation-1:-Preparation). The mask is named [...]_space-FLAIR_desc-brainwithoutribbon_mask.nii.gz and saved in the folder wmh/*/anat/
 
 ## Outputs
 | Name | Content |
