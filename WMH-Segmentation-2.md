@@ -5,7 +5,7 @@ When starting this script from 01_pipelines_submission, some initial options can
 * the algorithm to use: currently available are:
   * [antsrnet](https://github.com/ANTsX/ANTsRNet)
   * [bianca](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BIANCA) which is implemented in FSL
-  * [LOCATE](https://git.fmrib.ox.ac.uk/vaanathi/LOCATE-BIANCA). IMPORTANT: we had to apply some changes to the officially published scripts to have them running for us, they are available on the hummel cluster and uploaded in a [github-repository by carlo-may](https://github.com/carlo-may/LOCATE_updated-scripts)
+  * [LOCATE](https://git.fmrib.ox.ac.uk/vaanathi/LOCATE-BIANCA). IMPORTANT: we had to apply some changes to the officially published scripts to have them running for us, they are available on the hummel cluster and uploaded in a [github-repository by Carola](https://github.com/carlo-may/LOCATE_updated-scripts)
   * [lga](https://www.applied-statistics.de/lst.html), part of the Lesion Segmentation Toolbox
   * [lpa](https://www.applied-statistics.de/lst.html), also part of the Lesion Segmentation Toolbox
   * [samseg](https://surfer.nmr.mgh.harvard.edu/fswiki/Samseg), implemented in Freesurfer
