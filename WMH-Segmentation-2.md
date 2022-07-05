@@ -52,7 +52,7 @@ The inputs needed for segmentation of WMH depend on the algorithm applied.
 | | **Preprocessed T1 registered in FLAIR'** | *_space-FLAIR_desc-preproc_T1w.nii.gz | wmh/*/anat/ |
 | | *for training and validation:* **manual segmented mask** (required in FLAIR space) | *_DC_FLAIR_label4.nii.gz | $MAN_SEGMENTATION_DIR/*/anat/ |
 | | *for validation:* **Masterfile** | masterfile.txt | wmh/sourcedata/BIANCA_training |
-| | *for testing and validation:* **Classifier** | classifierdata | wmh/sourcedata/BIANCA_training |
+| | *for testing and validation:* **Classifier** | classifierdata | wmh/sourcedata/BIANCA_training (created during Bianca - training) |
 | | *for validation:* **FLIRT warp from FLAIR to MNI space** | *_from-FLAIR_to-MNI_flirtwarp.txt | wmh/*/anat/ (is created in the BIANCA training and testing runs) |
 | [lga](https://www.applied-statistics.de/lst.html) or [lpa](https://www.applied-statistics.de/lst.html) | **Preprocessed T1 registered in FLAIR in .nii format** | *_space-FLAIR_desc-preproc_T1w.nii | wmh/*/anat/ (pay attention that in the script, the absolute path is required) |
 | | **FLAIR image in .nii format** | *_FLAIR.nii | wmh/*/anat/ (pay attention that in the script, the absolute path is required) |
@@ -76,6 +76,8 @@ For ALL algorithms, post-processing requires the filter mask created in [WMH-pre
 | [antsrnet](https://github.com/ANTsX/ANTsRNet) with option biascorrection=yes | wmh/*/anat/[ALGORITHM]/ | *bias_mask.nii.gz | output as described above, but with antsrnet run on bias-corrected FLAIR instead of raw |
 | [bianca](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BIANCA) - training and testing | wmh/*/anat/ | *_from-FLAIR_to-MNI_flirtwarp.txt | FLIRT warp from FLAIR to MNI space |
 | | | *_space-MNI_desc-brain_FLAIR.nii.gz | FLAIR registered to MNI space with FLIRT |
+| [bianca](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BIANCA) - training | wmh/sourcedata/BIANCA_training | classifierdata & classifierdata_labels | Classifier which segments WMH |
+
 
 # Addressing dataset idiosyncrasies
 ## Calculation on HPC
