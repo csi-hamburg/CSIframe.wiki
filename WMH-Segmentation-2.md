@@ -1,29 +1,6 @@
 # Pipeline description
 This pipeline contains the segmentation of WMH.
 
-## Pipeline specific dependencies
-### Pipelines which need to be run first
-* [WMH Segmentation: Preparation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-1:-Preparation)
-* [Functional-MRI-processing](https://github.com/csi-hamburg/hummel_processing/wiki/Functional-MRI-Processing)
-### Containers
-* fsl
-* freesurfer
-* mrtrix
-* antsrnet
-
-## Code
-
-https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/wmh/wmh_02_segment.sh
-
-## Inputs
-| Name | Content |
-| - | - |
-
-## Outputs
-| Name | Content |
-| - | - |
-
-# Initial start
 When starting this script from 01_pipelines_submission, some initial options can be set:
 * the algorithm to use: currently available are:
   * [antsrnet](https://github.com/ANTsX/ANTsRNet)
@@ -45,8 +22,27 @@ When starting this script from 01_pipelines_submission, some initial options can
 
 * in case you decided for bianca or LOCATE, there is an additional option to set indicating either training, validation or testing. See below or in the documentation of [bianca](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BIANCA) / [LOCATE](https://git.fmrib.ox.ac.uk/vaanathi/LOCATE-BIANCA) for further information
 
-# Applied commands
-Anatomy of this script: the script contains one big if-statement, each condition representing one algorithm which is applied on all data.
 
-# Output
+## Pipeline specific dependencies
+### Pipelines which need to be run first
+* [WMH Segmentation: Preparation](https://github.com/csi-hamburg/CSIframe/wiki/WMH-Segmentation-1:-Preparation)
+* [Functional-MRI-processing](https://github.com/csi-hamburg/CSIframe/wiki/Functional-MRI-Processing)
+### Containers
+* fsl
+* freesurfer
+* mrtrix
+* antsrnet
+
+## Code
+
+https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/wmh/wmh_02_segment.sh
+
+## Inputs
+| Name | Content |
+| - | - |
+
+## Outputs
+| Name | Content |
+| - | - |
+
 For each algorithm, the output has the same name (${1}_ses-${SESSION}_space-FLAIR_desc-wmh_desc-${ALGORITHM}_mask.nii.gz) and is located in a subdirectory within the subjectdir. For example, for subject 001, the output is saved in subject001/SESSION/anat/ALGORITHM_name/sub001_SESSION_space-FLAIR_desc-wmh_desc-${ALGORITHM}_mask.nii.gz. This final mask is a binarized mask.
