@@ -26,7 +26,7 @@ When starting this script from 01_pipelines_submission, some initial options can
 ## Pipeline specific dependencies
 ### Pipelines which need to be run first
 * [WMH Segmentation: Preparation](https://github.com/csi-hamburg/CSIframe/wiki/WMH-Segmentation-1:-Preparation)
-* [Functional-MRI-processing](https://github.com/csi-hamburg/CSIframe/wiki/Functional-MRI-Processing)
+* [Functional-MRI-processing](https://github.com/csi-hamburg/CSIframe/wiki/Functional-MRI-Preprocessing)
 ### Containers
 * fsl
 * freesurfer
