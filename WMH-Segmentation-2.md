@@ -20,7 +20,7 @@ When starting this script from 01_pipelines_submission, some initial options can
 
     > read BIASCORR; export BIASCORR
 
-* in case you decided for bianca or LOCATE, there is an additional option to set indicating either training, validation or testing. See below or in the documentation of [bianca](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BIANCA) / [LOCATE](https://git.fmrib.ox.ac.uk/vaanathi/LOCATE-BIANCA) for further information
+* in case you decided for bianca or LOCATE, there is an additional option to set indicating either training, validation or testing. See below or in the documentation of [bianca](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BIANCA) / [LOCATE](https://git.fmrib.ox.ac.uk/vaanathi/LOCATE-BIANCA) for further information.
 
 
 ## Pipeline specific dependencies
