@@ -68,10 +68,12 @@ The inputs needed for segmentation of WMH depend on the algorithm applied.
 For ALL algorithms, post-processing requires the filter mask created in [WMH-prep](https://github.com/csi-hamburg/CSIframe/wiki/WMH-Segmentation-1:-Preparation). The mask is named [...]_space-FLAIR_desc-brainwithoutribbon_mask.nii.gz and saved in the folder wmh/*/anat/
 
 ## Outputs
-| Name | Content |
-| - | - |
-
-For each algorithm, the output has the same name (${1}_ses-${SESSION}_space-FLAIR_desc-wmh_desc-${ALGORITHM}_mask.nii.gz) and is located in a subdirectory within the subjectdir. For example, for subject 001, the output is saved in subject001/SESSION/anat/ALGORITHM_name/sub001_SESSION_space-FLAIR_desc-wmh_desc-${ALGORITHM}_mask.nii.gz. This final mask is a binarized mask.
+| Algorithm | Folder | Name | Content |
+| - | - | - | - |
+| all | wmh/*/anat/[ALGORITHM]/ | *_space-FLAIR_desc-masked_desc-wmh_desc-[ALGORITHM]_mask.nii.gz | WMH mask filtered, thresholded and binarized |
+| all | wmh/*/anat/[ALGORITHM]/ | *_space-FLAIR_desc-wmh_desc-[ALGORITHM]_mask.nii.gz | Raw WMH probability mask |
+| all | wmh/*/anat/[ALGORITHM]/ | *_space-FLAIR_desc-maskednothresh_desc-wmh_desc-${ALGORITHM}_mask.nii.gz | Probability WMH mask regionally filtered but not thresholded nor binarized |
+| [antsrnet](https://github.com/ANTsX/ANTsRNet) with option biascorrection=yes | wmh/*/anat/[ALGORITHM]/ | *bias_mask.nii.gz | output as described above, but with antsrnet run on bias-corrected FLAIR instead of raw |
 
 # Addressing dataset idiosyncrasies
 ## Calculation on HPC
