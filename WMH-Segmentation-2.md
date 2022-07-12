@@ -77,6 +77,9 @@ For ALL algorithms, post-processing requires the filter mask created in [WMH-pre
 | [bianca](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BIANCA) - training and testing | wmh/*/anat/ | *_from-FLAIR_to-MNI_flirtwarp.txt | FLIRT warp from FLAIR to MNI space |
 | | | *_space-MNI_desc-brain_FLAIR.nii.gz | FLAIR registered to MNI space with FLIRT |
 | [bianca](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BIANCA) - training | wmh/sourcedata/BIANCA_training | classifierdata & classifierdata_labels | Classifier which segments WMH |
+| [LOCATE](https://git.fmrib.ox.ac.uk/vaanathi/LOCATE-BIANCA) | | see for LOCATE-specific output the [Documentation](https://git.fmrib.ox.ac.uk/vaanathi/LOCATE-BIANCA) | |
+| | wmh/derivatives/ | *_wmhvolume.csv | file containing the WMH volume. For each subject, an individual file is created |
+
 
 
 # Addressing dataset idiosyncrasies
