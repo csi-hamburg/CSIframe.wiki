@@ -1,4 +1,4 @@
-Preprocessing of MR diffusion imaging data leverages QSIprep - a preconfigured pipelining uniting most recent developments diffusion processing.
+Preprocessing of MR diffusion imaging data leverages QSIprep - a preconfigured pipelining uniting most recent developments in diffusion processing.
 
 ## Pipeline description
 ### Anatomical preprocessing
