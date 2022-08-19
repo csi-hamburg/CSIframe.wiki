@@ -65,9 +65,13 @@ https://github.com/csi-hamburg/CSIframe/blob/main/pipelines/wmh/wmh_04_postproc.
 | | *_space-MNI_desc-acpc_desc-preproc_T1w.nii.gz | The in qsiprep used T1 registered into MNI space. |
 | **wmh/derivatives/** | *_peri_wmhvolume.csv & *_deep_wmhvolume.csv | Read out WMH volume for the WMH in the periventricular and deep white matter. Separate files for each subject. |
 
-# Analysis outside of the pipeline
-## WMH segmentation with RegLSM
-In addition to the registration of the WMH masks to MNI via ANTs registration, we did a second WMH registration to MNI using RegLSM. Since RegLSM is currently only supported for Windows systems, this method can sadly be not implemented on the HPC. 
+# Additional Analysis not included in the pipeline
+## Registration of WMH masks to MNI space using an intermediate template (RegLSM)
+
+For the purpose of lesion-symptom mapping and to achieve the highes precision for anatomical mapping, we performed registration of WMH masks to MNI using RegLSM. (https://github.com/Meta-VCI-Map/RegLSM). RegLSM is an image registration tool provided specifically for the purpose of lesion symptom mapping. Registration was performed using an intermediate MNI template generated from healthy, elderly control group. By this, we adressed the bias of the standard MNI template that is based on healthy individuals of youger age. 
+
+Since RegLSM is currently only supported for Windows systems, this method can sadly be not implemented on the HPC. 
+
 Still, the output has been exported onto the cluster: in the folder projects/CSI_HCHS/data/wmh/*/*/*/LOCATE/, the file *_space-MNI_desc-RegLSM_desc-masked_desc-wmh_desc-LOCATE_mask.nii is the final WMH mask in MNI registered with RegLSM. As input, we used FLAIR and T1 weighted images. Before registration to MNI, all images are registered to a template created from a cohort of advanced age (mean age 73, N = 50, see the paper doi:10.1016/j.neuroimage.2012.03.020). This has the advantage that the registration will be more precise, since the template has similar characteristics to the HCHS cohort (enlarged ventricles etc.) compared to the standard MNI template, which is based on healthy young participants. The template we used was "sct1_unsmooth".
 
 # Addressing dataset idiosyncrasies
