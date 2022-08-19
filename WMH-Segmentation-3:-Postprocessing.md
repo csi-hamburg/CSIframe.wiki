@@ -2,7 +2,7 @@
 This pipeline contains the postprocessing of the segmented WMH.
 
 Anatomy of this script:
-- Registration of WMH segmentation in T1 and MNI space
+- Registration of WMH segmentation to T1 and MNI space
 - create deep and periventricular WMH
 - create normal-appearing white matter masks
 - Register segmentation into T1-acpc-MNI space (the space in which the connectome by qsiprep is)
