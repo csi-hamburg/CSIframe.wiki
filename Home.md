@@ -23,8 +23,6 @@ Welcome to the CSIframe wiki!
   * [Step 2: WMH segmentation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-2)
   * [Step 3: WMH Segmentation: Postprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-3:-Postprocessing)
 
-* notiz carola: changes to LOCATE scripts in LOCATE_testing.m, LOCATE_training.m + copying_image_geometry.m
-
 ## ASL MRI processing
   * [ASL preprocessing](https://github.com/csi-hamburg/CSIframe/wiki/ASL-preprocessing)
   * [CBF estimation](https://github.com/csi-hamburg/hummel_processing/wiki/CBF-estimation)
