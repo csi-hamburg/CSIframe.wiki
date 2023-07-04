@@ -3,8 +3,6 @@ This pipeline contains the summary of the PVS quantification metrics. The script
 
 ## Pipeline specific dependencies
 ### Pipelines which need to be run first
-* [Functional-MRI-processing](https://github.com/csi-hamburg/CSIframe/wiki/Functional-MRI-Preprocessing)
-* [WMH Segmentation](https://github.com/csi-hamburg/CSIframe/wiki/WMH-Segmentation-2)
 * [PVS Segmentation: Postprocessing](https://github.com/csi-hamburg/CSIframe/wiki/PVS-Segmentation:-Postprocessing)
 
 ### Containers
