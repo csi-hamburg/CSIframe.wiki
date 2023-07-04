@@ -40,21 +40,16 @@ This pipeline contains the postprocessing of the PVS segmentation. The postproce
 ## Outputs
 | Folder | Name | Content |
 | - | - | - |
-| **wmh/*/anat/** | | |
-| | *_desc-preproc_desc-brain_T1w.nii/.nii.gz | Brain-extracted T1w (both in *nii.gz and *.nii format) |
-| | *_space-FLAIR_desc-preproc_T1w.nii.gz | Preprocessed T1w rigidly registered to FLAIR space |
-| | *_from-T1_to-FLAIR_Composite.h5 | Warp (rigid registration) from T1w to FLAIR space |
-| | *_desc-brain_mask.nii.gz | Brain mask, available in FLAIR and MNI space. (Native space is T1, output from [Functional-MRI-processing](https://github.com/csi-hamburg/CSIframe/wiki/Functional-MRI-Preprocessing) |
-| | *_from-T1_to-FLAIR_InverseComposite.h5 | Warp (rigid registration) from FLAIR to T1w space | 
-| | *_FLAIR.nii | FLAIR in *.nii format |
-| | *_desc-brain_FLAIR.nii.gz | Brain-extracted FLAIR. Available in native FLAIR space, in T1 and MNI space. Note: different from *_desc-biascorr_desc-brain_FLAIR.nii.gz . |
-| | *_desc-biascorr_FLAIR.nii.gz | Bias-corrected FLAIR. Available in native FLAIR space, in T1 and MNI space. | 
-| | *_desc-biascorr_desc-brain_FLAIR.nii.gz | Bias-corrected brain-extracted FLAIR. Available in native FLAIR space, in T1 and MNI space. |
-| | *_desc-wm_mask.nii.gz | a white matter mask, including all white matter (normal appearing and lesioned), segmented by Freesurfer recon-all. Available both in T1, FLAIR and MNI space. |
-| | *_desc-ventricle_mask.nii.gz | Ventricle mask, as segmented by Freesurfer recon-all. Available in T1, FLAIR and MNI space. |
-| | *_desc-brainwithoutribbon_mask.nii.gz | Final mask used for filtering of WMH, available in T1 and FLAIR space. This mask includes white matter, excludes the cortex plus surroundings (we experienced that a double-dilated ribbon mask has the optimal size, it will cut out all cortical voxels that were accidentially segmented as WMH (happens in nearly all algorithms but especially with BIANCA) without cutting out too much of the actual WMH), excludes the corpus callosum + basal ganglia + ventricles. ![image](https://user-images.githubusercontent.com/50658271/171842975-b9c6293d-bdf6-4ce7-811d-b79c24dfccf7.png) We aimed for the perfect balance between avoiding false positive segmentations (cerebral cortex) and missing WMH close to the cerbral cortex (i. e. false negatives). |
-| | *_distancemap.nii.gz | Distancemap indicating the distance in voxel from the ventricles. Available in T1, FLAIR and MNI space. |
-| | *_desc-wmperi_mask.nii.gz | Mask of the periventricular white matter. Available in T1, FLAIR and MNI space. This mask also includes the ventricles, since the ventricle mask is rather rough and eventually cuts out caps of the periventricular white matter - a region that is important to be included in the WMH segmentation. |
-| | *_desc-wmdeep_mask.nii.gz | Mask of the deep white matter. Available in T1, FLAIR and MNI space. |
+| **pvs_frangi/*/Segmentation/PVS** | | |
+| | *_LeftBG_NAWM_thresh.nii.gz | Segmented PVS in left basal ganglia, binarized with 0 and 1 |
+| | *_LeftCSO_NAWM_thresh.nii.gz | Segmented PVS in left centrum semiovale, binarized with 0 and 1 |
+| | *_Midbrain_NAWM_thresh.nii.gz | Segmented PVS in midbrain, binarized with 0 and 1 |
+| | *_RightBG_NAWM_thresh.nii.gz | Segmented PVS in right basal ganglia, binarized with 0 and 1 |
+| | *_RightCSO_NAWM_thresh.nii.gz | Segmented PVS in right centrum semiovale, binarized with 0 and 1 |
+| | *_space-T1_desc-pvs_mask.nii.gz | Binary mask containing segmentation of all regions. WMH segmentations were already substracted. |
+| | *_space-MNI_desc-pvs_mask.nii.gz | Binary mask containing segmentation of all regions, registered into MNI space. |
+| **pvs_frangi/derivatives** | | |
+| | *_pvsvolume.csv | PVS volume |
+| | *_pvscount.csv | PVS count |
 
 # Addressing dataset idiosyncrasies
