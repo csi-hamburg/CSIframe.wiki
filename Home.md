@@ -23,7 +23,7 @@ Welcome to the CSIframe wiki!
   * [Step 2: WMH segmentation](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-2)
   * [Step 3: WMH Segmentation: Postprocessing](https://github.com/csi-hamburg/hummel_processing/wiki/WMH-Segmentation-3:-Postprocessing)
 ## PVS Segmentation
-  * [Step 1: PVS Segmentation] this script is not in the repository. It cannot be shared with the public because we received the script from the group of Joanna Wardlaw.
+  * [Step 1: PVS Segmentation] this script is not in the repository. It cannot be shared with the public.
   * [Step 2: PVS Segmentation: Postprocessing](https://github.com/csi-hamburg/CSIframe/wiki/PVS-Segmentation:-Postprocessing)
   * [Step 3: PVS Segmentation: Summary](https://github.com/csi-hamburg/CSIframe/wiki/PVS-Segmentation:-Summary)
 
