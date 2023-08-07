@@ -1,5 +1,5 @@
 # Pipeline description
-This pipeline contains the preprocessing of the anatomical images for the WMH segmentation. The script can be summarized into four steps:
+This pipeline contains the preprocessing of the anatomical images for the WMH segmentation. The script can be summarized in four steps:
 1. *main processing steps:* among other, this includes brain extraction of T1 and FLAIR, registration of T1 on FLAIR and vice versa, registration of FLAIR on MNI, and FLAIR bias-correction.
 2. *creation of white matter mask used for WMH filtering*
 3. *registrations:* registration of ventricle mask to FLAIR and MNI, registration of white matter mask to FLAIR and MNI, and registration of brain mask to MNI.
