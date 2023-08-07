@@ -35,12 +35,15 @@ This pipeline contains the postprocessing of the PVS segmentation. The postproce
 | | *_RightBG_NAWM.nii.gz | Segmented PVS in right basal ganglia |
 | | *_RightCSO_NAWM.nii.gz | Segmented PVS in right centrum semiovale |
 | **fmriprep/*/anat/** | | |
-| | *_from-T1w_to-MNI152NLin2009cAsym_mode-image_xfm.h5 | Composite (warp and affine) transform to transform T1w into MNI space |
+| | *_from-T1w_to-MNI152NLin2009cAsym_mode-image_xfm.h5 | Composite (warp and affine) transform to transform T1w to MNI space |
+| | *_from-MNI152NLin2009cAsym_to-T1w_mode-image_xfm.h5 | Composite (warp and affine) transform to transform MNI to T1 space |
+| | *_desc-preproc_T1.nii.gz | Bias field corrected T1w |
 | **$ENV_DIR/standard/** | | |
 | | tpl-MNI152NLin2009cAsym_res-01_desc-brain_T1w.nii.gz | MNI T1 brain-extracted template (Download [here](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)) |
 | **wmh/*/anat/LOCATE/** | | |
 | | *_space-FLAIR_desc-masked_desc-wmh_desc-[ALGORITHM]_mask.nii.gz | WMH mask filtered, thresholded and binarized |
-
+| **pvs_frangi/sourcedata/** | | |
+| | manual_mask_aqueduct_posterior_ventricles.nii.gz | Manually segmented mask in MNI space of (false positive) PVS in posterior ventricles and aqueduct (see Pipeline Description above for details). Mask is needed to cut out false positive segmentations |
 
 ## Outputs
 | Folder | Name | Content |
@@ -53,6 +56,7 @@ This pipeline contains the postprocessing of the PVS segmentation. The postproce
 | | *_RightCSO_NAWM_thresh.nii.gz | Segmented PVS in right centrum semiovale, binarized with 0 and 1 |
 | | *_space-T1_desc-pvs_mask.nii.gz | Binary mask containing segmentation of all regions. WMH segmentations were already substracted. |
 | | *_space-MNI_desc-pvs_mask.nii.gz | Binary mask containing segmentation of all regions, registered into MNI space. |
+| | *_space-T1_manual_mask_aqueduct_posterior_ventricles.nii.gz | Binary mask for subtraction of false positive segmentations in posterior ventricles and aqueduct |
 | **pvs_frangi/derivatives** | | |
 | | *_pvsvolume.csv | PVS volume |
 | | *_pvscount.csv | PVS count |
