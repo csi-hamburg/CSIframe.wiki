@@ -3,7 +3,7 @@ This pipeline contains the postprocessing of the PVS segmentation. The postproce
 1. *thresholding of segmented masks:* all segmented masks are binary, but not coded with 0 and 1 but two random numbers. This script changes this to "true" binary masks.
 2. *create one final PVS mask:* in the second step, we add up all masks and exclude WMH segmentations, to avoid double segmentation of voxels. This steps also includes the filtering of a manually drawn mask to exclude the posterior horns of the ventricles (picture 1) and the aqueduct (picture 2). The manually drawn mask is named "manual_mask_aqueduct-posterior_ventricles.nii.gz" and can be found in the subfolder */data/pvs_frangi/sourcedata. The mask was drawn in MNI space and then registered onto the individual space with the inverse warp.
 
-![image](https://github.com/csi-hamburg/CSIframe/assets/50658271/3741d142-3328-4d6f-8e55-cc7faa523286)
+![image](https://github.com/csi-hamburg/CSIframe/assets/50658271/f4a94640-9fa8-48b2-9a2f-4c6a5193eddd)
 ![image](https://github.com/csi-hamburg/CSIframe/assets/50658271/3c4fdd28-1504-4563-9177-9ea29b0ef1bc)
 
 
